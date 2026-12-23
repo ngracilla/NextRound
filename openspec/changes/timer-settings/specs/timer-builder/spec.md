@@ -5,41 +5,44 @@ Lets the user set up a workout of timed intervals with rest between them, and sh
 ## ADDED Requirements
 
 ### Requirement: First-launch setup
-The system SHALL ask for the interval count, the interval length and the rest length when no settings are saved. Lengths are entered in minutes and seconds.
+The system SHALL ask for the interval count, the interval length and the rest length when no settings are saved. Lengths are shown in minutes and seconds.
 
 #### Scenario: First launch
 - **WHEN** the app opens and no settings are saved
-- **THEN** the setup screen is shown with all three questions and a Start button
+- **THEN** the setup screen is shown with all three questions, starter values and a Start button
 
-#### Scenario: Entering a length
-- **WHEN** the user types a length as `m:ss` or as a number of seconds
-- **THEN** the value is read as minutes and seconds, so `1:30` and `90` both mean one minute thirty seconds
+### Requirement: Setting values with steppers
+The system SHALL let the user change each value with a decrease button and an increase button. The count changes by 1. The interval length and the rest length change by 5 seconds. The system SHALL NOT let a button take a value outside its range.
 
-### Requirement: Settings validation
-The system SHALL accept an interval count from 1 to 99, an interval length from 1 second to 59:59, and a rest length from 0 seconds to 59:59, all as whole numbers. The system SHALL NOT allow a workout to start while any value is invalid, and SHALL identify each invalid field.
+#### Scenario: Count stepper
+- **WHEN** the count is 8 and the user presses the increase button
+- **THEN** the count shown is 9
 
-#### Scenario: Invalid interval count
-- **WHEN** the interval count is 0, empty or not a whole number
-- **THEN** the interval count field is marked invalid with a message, and Start is disabled
+#### Scenario: Length stepper
+- **WHEN** the interval length is 0:45 and the user presses the increase button
+- **THEN** the length shown is 0:50
 
-#### Scenario: Zero interval length
-- **WHEN** the interval length is 0:00
-- **THEN** the interval length field is marked invalid with a message, and Start is disabled
+#### Scenario: Length shown as minutes and seconds
+- **WHEN** the interval length is 95 seconds
+- **THEN** it is shown as 1:35
 
-#### Scenario: Zero rest is valid
-- **WHEN** the rest length is 0:00 and the other values are valid
-- **THEN** no field is marked invalid and Start is enabled
+#### Scenario: Edge of the range
+- **WHEN** a value is at the edge of its range and the user presses the button that would go past it
+- **THEN** the value stays where it is
 
-#### Scenario: Fixing an invalid value
-- **WHEN** the user corrects an invalid field
-- **THEN** the mark and message disappear, and Start is enabled if every field is now valid
+### Requirement: Allowed ranges
+The system SHALL accept an interval count from 1 to 99, an interval length from 5 seconds to 59:55, and a rest length from 0 seconds to 59:55, all as whole numbers of seconds or intervals. Zero rest is valid. A workout can only be started with values in range.
 
-#### Scenario: Steppers stay in range
-- **WHEN** the user presses a stepper button at the edge of a field's range
-- **THEN** the value stays at the edge and does not become invalid
+#### Scenario: Lowest values
+- **WHEN** the user presses the decrease button until each value stops
+- **THEN** the count is 1, the interval length is 0:05 and the rest length is 0:00, and Start is enabled
+
+#### Scenario: Highest values
+- **WHEN** the user presses the increase button until each value stops
+- **THEN** the count is 99, and each length is 59:55
 
 ### Requirement: Total workout time
-The system SHALL show the total workout time next to the settings. It is the interval count times the interval length, plus one rest between each pair of consecutive intervals, and does not include the lead-in. Totals under one hour show as `m:ss`, and longer totals as `h:mm:ss`.
+The system SHALL show the total workout time next to the settings. It is the interval count times the interval length, plus one rest between each pair of consecutive intervals, and does not include the lead-in. The total is always shown as minutes and seconds, in the form `m:ss`.
 
 #### Scenario: Several intervals
 - **WHEN** the settings are 8 intervals of 45 seconds with 15 seconds of rest
@@ -50,13 +53,9 @@ The system SHALL show the total workout time next to the settings. It is the int
 - **THEN** the total shown is 0:45, because no rest follows the last interval
 
 #### Scenario: Total follows edits
-- **WHEN** the user changes any valid field
+- **WHEN** the user changes any value
 - **THEN** the total updates at once
 
-#### Scenario: Invalid settings
-- **WHEN** any field is invalid
-- **THEN** the total shows a dash instead of a time
-
-#### Scenario: Long workout
-- **WHEN** the settings are 99 intervals of 59:59 with 59:59 of rest
-- **THEN** the total is shown as hours, minutes and seconds and fits on the screen
+#### Scenario: Longest workout
+- **WHEN** the settings are 99 intervals of 59:55 with 59:55 of rest
+- **THEN** the total is shown in minutes and seconds and fits on a 360px wide screen

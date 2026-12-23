@@ -5,18 +5,18 @@ The user sets up a workout once, and every later launch opens ready to start. Th
 ## What Changes
 
 - Add the setup screen, built from the design system: the three questions (How many intervals? How long for each? How much rest?), a stepper on each, the total workout time, and a Start button.
-- Add validation. A workout cannot start while a value is invalid, and the invalid field is marked and named.
+- Lengths are shown as minutes and seconds (`m:ss`). Their buttons step by 5 seconds and stop at the edges of the range. Typing a value is not in v1.
 - Add the total workout time, shown next to the settings.
-- Save the latest valid settings in browser local storage and load them on every later launch.
-- Add an error style for an invalid field to `components.css` and the style guide.
+- Save the latest settings in browser local storage and load them on every later launch.
+- Check saved settings when loading, and show the first-launch setup if they are missing or damaged.
 - Start is present but does nothing yet beyond saving the settings. The timer runner (#6) wires it up.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `timer-builder`: setting up a workout (interval count, interval length, rest length), validating it, and showing the total time.
-- `timer-defaults`: remembering the latest valid settings between launches.
+- `timer-builder`: setting up a workout (interval count, interval length, rest length) with steppers, the allowed ranges, and the total time.
+- `timer-defaults`: remembering the latest settings between launches.
 
 ### Modified Capabilities
 
@@ -25,6 +25,7 @@ None. There are no existing specs.
 ## Impact
 
 - New code: `src/engine/settings.ts` (rules and total time, no browser imports), `src/storage/settings-store.ts` (local storage), `src/setup/` (the setup screen), replacing the placeholder in `src/app.tsx`.
-- Changed: `src/styles/components.css`, `style-guide.html` and `src/style-guide.ts` (the invalid-field style), `README.md`.
+- Changed: `README.md`.
 - No new dependencies.
 - Local storage key: `nextround:settings`.
+- Left for v2: typing a value directly, and finer control of seconds. The issue's invalid-entry cases only arise with typing, so they are covered here by the ranges and the load check.
