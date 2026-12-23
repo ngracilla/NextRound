@@ -5,7 +5,7 @@
 
 ## 2. Install logic
 
-- [ ] 2.1 (agent) Add `src/install/state.ts` with the install-state decision and the iOS detection, with tests for each scenario in `specs/app-install/spec.md` (offered, iOS including iPadOS, installed, unavailable after the wait, still checking before it), and verify `npm test` passes
+- [x] 2.1 (agent) Add `src/install/state.ts` with the install-state decision and the iOS detection, with tests for each scenario in `specs/app-install/spec.md` (offered, iOS including iPadOS, installed, unavailable after the wait, still checking before it), and verify `npm test` passes
 
 ## 3. Landing page
 
