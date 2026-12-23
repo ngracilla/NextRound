@@ -3,3 +3,9 @@
 
 # Claude Code per-user settings
 .claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
