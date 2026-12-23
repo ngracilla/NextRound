@@ -1,5 +1,5 @@
 import { formatLength, type Moment, type NextUp, type Phase } from '../engine/index.ts'
-import { digitsHtml } from '../styles/digits.ts'
+import { clockWidthEm, digitsHtml } from '../styles/digits.ts'
 
 type Running = Extract<Moment, { done: false }>
 
@@ -34,8 +34,8 @@ export function RunScreen({ moment, paused, onTogglePause, onStop }: Props) {
   const shown = phase.kind === 'lead' ? String(remainingSec) : formatLength(remainingSec)
 
   return (
-    // a new phase is a new element, so the progress bar starts from empty without sliding back
-    <main class="nr-screen nr-run" key={moment.index}>
+    // the main element stays put between phases, so a focused Stop or Pause keeps its focus
+    <main class="nr-screen nr-run">
       <span class={`nr-banner nr-banner--${banner.modifier}`}>{banner.label}</span>
       <div class="nr-pos">{position(phase, of)}</div>
       <div
@@ -43,10 +43,12 @@ export function RunScreen({ moment, paused, onTogglePause, onStop }: Props) {
         role="timer"
         aria-live="off"
         aria-label={`${shown} ${phase.kind === 'lead' ? 'seconds' : 'remaining'}`}
+        style={{ '--nr-count-em': clockWidthEm(shown) }}
         dangerouslySetInnerHTML={{ __html: digitsHtml(shown) }}
       />
       {phase.kind !== 'lead' && (
-        <div class="nr-progress" style={{ '--nr-progress': progress }}>
+        // keyed by phase, so each phase gets a new bar that starts empty instead of sliding back
+        <div class="nr-progress" key={moment.index} style={{ '--nr-progress': progress }}>
           <i />
         </div>
       )}

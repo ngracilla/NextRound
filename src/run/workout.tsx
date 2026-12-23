@@ -82,7 +82,12 @@ export function Workout({ settings, onExit }: Props) {
   }, [liveKey, shownKey, wipe])
 
   const paused = isPaused(session)
-  const togglePause = () => setSession((s) => (isPaused(s) ? resume(s, Date.now()) : pause(s, Date.now())))
+  const togglePause = () => {
+    // one timestamp for both, so the screen's clock and the session never disagree
+    const t = Date.now()
+    setNow(t)
+    setSession((s) => (isPaused(s) ? resume(s, t) : pause(s, t)))
+  }
 
   return (
     <div class="nr-page" data-surface={surfaceOf(view)} data-paused={String(paused && !view.done)}>

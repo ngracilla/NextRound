@@ -1,4 +1,4 @@
-import { digitsHtml } from '../styles/digits.ts'
+import { clockWidthEm, digitsHtml } from '../styles/digits.ts'
 
 interface Props {
   /** The workout's length as m:ss, without the lead-in or any time paused. */
@@ -23,6 +23,7 @@ export function DoneScreen({ total, onBack }: Props) {
           <div
             class="nr-numeral nr-numeral--total"
             aria-label={`Total workout time ${total}`}
+            style={{ '--nr-total-em': clockWidthEm(total) }}
             dangerouslySetInnerHTML={{ __html: digitsHtml(total) }}
           />
         </div>
