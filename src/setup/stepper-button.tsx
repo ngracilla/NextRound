@@ -45,6 +45,8 @@ export function StepperButton({ label, symbol, disabled, onStep }: Props) {
       disabled={disabled}
       onPointerDown={(e) => {
         if (e.button !== 0) return
+        // a second finger on the same button must not start a second repeat chain
+        stop()
         latest.current()
         repeat(FIRST_REPEAT_MS)
       }}
