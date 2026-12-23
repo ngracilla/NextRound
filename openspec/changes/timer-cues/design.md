@@ -6,7 +6,7 @@ The animations are already in `components.css` and on the style guide: `nr-enter
 
 **Goals:**
 - Wire the existing animations to the right moments, with the timing rule in tested engine code.
-- Nothing animates when it should not: not while paused, not outside the last five seconds, not twice for one phase.
+- Nothing animates when it should not: not while paused, not outside the last three seconds, not twice for one phase.
 
 **Non-Goals:**
 - Any sound (phase two, #17).
@@ -14,7 +14,7 @@ The animations are already in `components.css` and on the style guide: `nr-enter
 
 ## Decisions
 
-**The tick rule lives in the engine.** `isFinalCountdown(moment)` returns true for a running moment in the lead-in, or with 5 seconds or fewer left. This covers the lead-in, the last five seconds, and short phases that are under five seconds all the way through. It is a pure function with tests, so the screen only asks it.
+**The tick rule lives in the engine.** `isFinalCountdown(moment)` returns true for a work or rest moment with 3 seconds or fewer left, and never in the lead-in. This covers the last three seconds, and short intervals of three seconds or less all the way through. The window is three seconds, not five, so the tick stays a light cue and does not become constant. It is a pure function with tests, so the screen only asks it.
 
 **Restart an animation by replacing the element.** A CSS animation plays once when its element appears. The countdown number is keyed by phase and the seconds left while the rule is true, so each new second is a fresh element that plays `nr-tick`. Outside the final countdown it carries no key change and no class. While paused the seconds do not change, so nothing replays. Replacing a small text element once a second is cheap. Alternative: toggling the class and forcing a reflow, which is more fragile.
 

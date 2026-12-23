@@ -5,8 +5,7 @@ People follow a workout by glancing at the screen, so every phase change and the
 ## What Changes
 
 - The banner (Get ready, Work, Rest) drops in at each phase change, after the stripe wipe from #6.
-- The lead-in number ticks on each of its five seconds.
-- The countdown ticks on each of the last five seconds of every work and rest interval. Intervals of five seconds or less tick at every second. Nothing ticks while paused.
+- The countdown ticks on each of the last three seconds of every work and rest interval. Intervals of three seconds or less tick at every second. Nothing ticks while paused, and the lead-in does not tick.
 - The done screen gets its celebration: the heading and total pop in, the emoji badge bounces, confetti falls and the total counts up from zero.
 - All of this stops under reduced motion, while the colours, banners and text still change.
 

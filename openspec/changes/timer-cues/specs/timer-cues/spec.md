@@ -4,13 +4,6 @@ Marks phase changes, the last seconds of each phase, and completion with visible
 
 ## ADDED Requirements
 
-### Requirement: Lead-in tick
-The system SHALL animate the lead-in number on each of its five seconds.
-
-#### Scenario: Each second of the lead-in
-- **WHEN** the lead-in shows 5, 4, 3, 2 and 1
-- **THEN** the number plays a tick animation as each new value appears
-
 ### Requirement: Banner at each phase change
 The system SHALL animate the banner (Get ready, Work or Rest) into place each time a new phase's screen appears, and the banner and screen colour SHALL always match the phase.
 
@@ -27,18 +20,22 @@ The system SHALL animate the banner (Get ready, Work or Rest) into place each ti
 - **THEN** the banner does not animate again
 
 ### Requirement: Final countdown tick
-The system SHALL animate the countdown number on each of the last 5 seconds of every work and rest interval. An interval of 5 seconds or less SHALL animate at every second, starting with the first. The system SHALL NOT animate the number outside the last 5 seconds, and SHALL NOT animate it while paused.
+The system SHALL animate the countdown number on each of the last 3 seconds of every work and rest interval. An interval of 3 seconds or less SHALL animate at every second, starting with the first. The system SHALL NOT animate the number at any other time, including during the lead-in, and SHALL NOT animate it while paused.
 
-#### Scenario: Last five seconds
-- **WHEN** a work interval of 45 seconds shows 5, 4, 3, 2 and 1
-- **THEN** the number animates as each value appears, and not at 45 down to 6
+#### Scenario: Last three seconds
+- **WHEN** a work interval of 45 seconds shows 3, 2 and 1
+- **THEN** the number animates as each value appears, and not at 45 down to 4
+
+#### Scenario: Lead-in
+- **WHEN** the lead-in shows 5, 4, 3, 2 and 1
+- **THEN** the number does not animate
 
 #### Scenario: Short rest
 - **WHEN** a rest of 3 seconds runs
 - **THEN** the number animates at 3, 2 and 1
 
 #### Scenario: Paused
-- **WHEN** the workout is paused in the last 5 seconds
+- **WHEN** the workout is paused in the last 3 seconds
 - **THEN** the number does not animate, and it animates again for the next value after resuming
 
 ### Requirement: Completion celebration
