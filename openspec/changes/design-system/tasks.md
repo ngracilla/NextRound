@@ -1,6 +1,6 @@
 ## 1. Tokens
 
-- [ ] 1.1 (agent) Create `src/styles/tokens.css` with the palette, per-surface stripe sets, type families and scale, spacing, radii and shadow tokens ported from the prototype, and verify the build still passes
+- [x] 1.1 (agent) Create `src/styles/tokens.css` with the palette, per-surface stripe sets, type families and scale, spacing, radii and shadow tokens ported from the prototype, and verify the build still passes
 - [ ] 1.2 (agent) Add a unit test that reads the tokens and asserts the contrast ratios the design relies on (white and cream text on each surface, banner text, brown on mustard, the work-against-rest lightness gap), and verify `npm test` passes
 
 ## 2. Fonts
