@@ -32,5 +32,5 @@
 
 ## 6. Finish
 
-- [ ] 6.1 (you) Review the style guide page on a laptop in responsive mode, and choose where the PAUSED banner sits; report any look that differs from the prototype
-- [ ] 6.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
+- [x] 6.1 (you) Review the style guide page on a laptop in responsive mode, and choose where the PAUSED banner sits; report any look that differs from the prototype
+- [x] 6.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
