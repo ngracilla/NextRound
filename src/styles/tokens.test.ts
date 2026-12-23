@@ -56,9 +56,11 @@ describe('text contrast the design relies on', () => {
   })
 })
 
-describe('work against rest', () => {
-  it('differ in lightness, not only in hue', () => {
-    expect(contrast(hex('--nr-orange'), hex('--nr-teal'))).toBeGreaterThanOrEqual(1.5)
+// Orange and teal are too close in lightness (about 1.7:1) to be read against each other.
+describe('orange and teal', () => {
+  it('are never a stripe band on the other\'s surface', () => {
+    const pairs: [string, string][] = [['work', '--nr-teal'], ['rest', '--nr-orange']]
+    for (const [name, other] of pairs) expect(surface(name as 'work' | 'rest').stripes).not.toContain(hex(other))
   })
 })
 

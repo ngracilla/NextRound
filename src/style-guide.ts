@@ -108,7 +108,7 @@ const wipeBanner = $('wipe-banner')
 let wipeBusy = false
 const WIPES = {
   rest: { color: 'var(--nr-teal)', stripes: ['var(--nr-cream)', 'var(--nr-mustard)', 'var(--nr-tangerine)'] },
-  work: { color: 'var(--nr-orange)', stripes: ['var(--nr-cream)', 'var(--nr-mustard)', 'var(--nr-teal)'] },
+  work: { color: 'var(--nr-orange)', stripes: ['var(--nr-cream)', 'var(--nr-mustard)', 'var(--nr-brown)'] },
 } as const
 
 function setSurface(next: 'work' | 'rest') {

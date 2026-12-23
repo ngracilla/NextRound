@@ -16,5 +16,4 @@ export const PAIRS: Pair[] = [
   { label: 'Brown on mustard (WORK banner, notice)', fg: '--nr-brown', bg: '--nr-mustard', min: 4.5 },
   { label: 'Teal on cream (REST banner)', fg: '--nr-teal', bg: '--nr-cream', min: 4.5 },
   { label: 'Cream on brown (lead-in banner)', fg: '--nr-cream', bg: '--nr-brown', min: 4.5 },
-  { label: 'Work orange against rest teal (lightness gap)', fg: '--nr-orange', bg: '--nr-teal', min: 1.5 },
 ]

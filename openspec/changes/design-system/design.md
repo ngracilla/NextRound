@@ -26,7 +26,7 @@ Components reference tokens only. The stripe colours come from three variables s
 | Surface | Stripe 1 | Stripe 2 | Stripe 3 |
 | --- | --- | --- | --- |
 | cream (setup, lead-in, done) | orange | mustard | teal |
-| work | cream | mustard | teal |
+| work | cream | mustard | brown |
 | rest | cream | mustard | tangerine |
 
 A `data-surface` attribute on the page root (`cream`, `work`, `rest`) selects the background and the stripe set, so no screen has to know about stripes.
@@ -43,7 +43,7 @@ Alternatives considered: loading from a font service (breaks offline and leaks a
 The countdown must not shift sideways as digits change. Measured in headless Chrome at 200px, Oswald 700's digits are not all the same width (the "1" is 77px, the "0" is 110px) and the font has no tabular figures, so `font-variant-numeric: tabular-nums` changes nothing. Each digit is therefore wrapped in a fixed-width cell of 0.56em (`.nr-digit`, built with `digitsHtml()`), which is slightly wider than the widest digit. After the change, all ten cells measure the same.
 
 ### Contrast is tested, not asserted
-A unit test reads the tokens and asserts the contrast ratios the design depends on (text on each surface, banner text, the work-against-rest lightness gap). The style guide page shows the same numbers, computed in the page.
+A unit test reads the tokens and asserts the contrast ratios the design depends on (text on each surface, banner text, a check that orange and teal are never used against each other). The style guide page shows the same numbers, computed in the page.
 
 ### Motion is opt-out
 Every animation (wipe, veil, banner drop, tick, bounce, confetti) is defined in `components.css` and switched off under `prefers-reduced-motion`.
