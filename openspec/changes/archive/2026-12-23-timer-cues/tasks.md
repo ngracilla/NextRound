@@ -14,5 +14,5 @@
 
 ## 4. QA and archive
 
-- [ ] 4.1 (you) On a laptop in responsive mode, run a short workout (for example 3 intervals of 10 seconds with 5 seconds rest) and check the banner drop-in at each phase change, the ticks in the last 3 seconds only (none in the lead-in), no ticks while paused, and the done celebration; if you can, turn on reduced motion in your system settings and check that nothing animates
-- [ ] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
+- [x] 4.1 (you) On a laptop in responsive mode, run a short workout (for example 3 intervals of 10 seconds with 5 seconds rest) and check the banner drop-in at each phase change, the ticks in the last 3 seconds only (none in the lead-in), no ticks while paused, and the done celebration; if you can, turn on reduced motion in your system settings and check that nothing animates
+- [x] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
