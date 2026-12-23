@@ -179,3 +179,222 @@
 .nr-controls .nr-btn--wide {
   flex: 2.2;
 }
+
+/* ---------- outlined, slanted numerals ---------- */
+
+.nr-numeral {
+  color: var(--nr-numeral-fill);
+  font-family: var(--nr-font-numeral);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--nr-outline) var(--nr-ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--nr-shadow-tint);
+  transform: skewX(var(--nr-slant));
+}
+
+/* the running countdown */
+.nr-numeral--count {
+  margin: clamp(10px, 3dvh, 32px) 0 clamp(26px, 6dvh, 60px);
+  font-size: var(--nr-numeral-count);
+  line-height: 0.86;
+}
+
+/* the total workout time, on setup and done */
+.nr-numeral--total {
+  font-size: var(--nr-numeral-total);
+}
+
+/* ---------- setup ---------- */
+
+.nr-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.nr-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--nr-mustard);
+  box-shadow: 0 0 0 4px var(--nr-ink);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.nr-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--nr-text-wordmark);
+  line-height: 0.88;
+  --nr-outline: 4px;
+}
+
+.nr-wordmark > span:first-child {
+  --nr-numeral-fill: var(--nr-orange);
+}
+
+.nr-wordmark > span:last-child {
+  --nr-numeral-fill: var(--nr-teal);
+}
+
+.nr-tagline {
+  margin-bottom: var(--nr-space-2);
+  font-family: var(--nr-font-display);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* the three setup questions are quiet rows, so only Start and the steppers look pressable */
+.nr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nr-space-3);
+  padding: var(--nr-space-3) 2px;
+  border-bottom: 2px solid rgb(46 27 16 / 0.16);
+}
+
+.nr-row__label {
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-question);
+  letter-spacing: 0.01em;
+}
+
+.nr-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--nr-space-3);
+}
+
+.nr-stepper__btn {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(46 27 16 / 0.55);
+  color: var(--nr-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nr-stepper__btn:focus-visible {
+  outline: 3px solid var(--nr-mustard);
+  outline-offset: 3px;
+}
+
+.nr-stepper__value {
+  min-width: 4ch;
+  color: var(--nr-orange);
+  font-family: var(--nr-font-numeral);
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* the total workout time is the hero of the setup and done screens */
+.nr-total {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.nr-total__label {
+  font-family: var(--nr-font-display);
+  font-size: clamp(15px, 4.2vw, 20px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- running screen ---------- */
+
+.nr-pos {
+  font-family: var(--nr-font-display);
+  font-size: clamp(18px, 5vw, 28px);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.nr-up-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: clamp(8px, 2dvh, 20px);
+  text-align: center;
+}
+
+.nr-up-next__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nr-space-3);
+  width: 100%;
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-small);
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.nr-up-next__label::before,
+.nr-up-next__label::after {
+  content: '';
+  flex: 1;
+  max-width: 70px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentcolor;
+  opacity: 0.55;
+}
+
+.nr-up-next__name {
+  font-family: var(--nr-font-numeral);
+  font-size: var(--nr-text-up-next);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* the cream lead-in screen shows the next phase in orange */
+[data-surface="cream"] .nr-up-next__name {
+  color: var(--nr-orange);
+}
+
+.nr-progress {
+  height: 18px;
+  margin-bottom: clamp(14px, 3dvh, 30px);
+  overflow: hidden;
+  border: 3px solid var(--nr-ink);
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 3px, rgb(0 0 0 / 0.16) 3px 10%);
+}
+
+.nr-progress > i {
+  display: block;
+  width: calc(var(--nr-progress, 0) * 100%);
+  height: 100%;
+  background: var(--nr-mustard);
+  transition: width 0.9s linear;
+}
