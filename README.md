@@ -2,11 +2,11 @@
 
 A web app for running a workout of timed intervals with rest between them. Set the number of intervals, the interval length and the rest length once, and every later launch opens ready to start with your latest settings.
 
-It will be an installable, offline-capable web app (PWA) for Android and iOS, with sound and visual cues at each phase change. The screen stays on while a workout runs, so keep the phone in view: a locked screen is not supported.
+It will be an installable, offline-capable web app (PWA) for Android and iOS, with visual cues at each phase change (sound comes in a later phase). The screen stays on while a workout runs, so keep the phone in view: a locked screen is not supported.
 
 ## Status
 
-Early development. The project builds, tests and deploys, and the look and feel is built as a shared stylesheet, but the timer itself is not built yet. The [style guide](https://ngracilla.github.io/NextRound/style-guide.html) shows the palette, type and every component. The plan is in [docs/fitness-timer-handover.md](docs/fitness-timer-handover.md), and the next steps are tracked in GitHub Issues.
+Early development. The project builds, tests and deploys, and the look and feel is built as a shared stylesheet, and the setup screen works: set the number of intervals, the length of each and the rest with the − and + buttons (holding a button repeats), see the total workout time, and your latest settings are remembered in the browser. The Start button does not run a workout yet. The [style guide](https://ngracilla.github.io/NextRound/style-guide.html) shows the palette, type and every component. The plan is in [docs/fitness-timer-handover.md](docs/fitness-timer-handover.md), and the next steps are tracked in GitHub Issues.
 
 ## Run it
 
