@@ -82,3 +82,10 @@ describe('the contrast pairs shown on the style guide', () => {
     })
   }
 })
+
+describe('short hex colours', () => {
+  it('reads #fff the same as #ffffff, since the build minifies colours', () => {
+    expect(contrast('#fff', '#000')).toBeCloseTo(contrast('#ffffff', '#000000'), 5)
+    expect(contrast('#fff', '#000')).toBeCloseTo(21, 1)
+  })
+})

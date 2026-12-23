@@ -8,9 +8,233 @@
   </head>
   <body style="margin: 0">
     <div class="nr-page" data-surface="cream">
-      <main class="nr-screen">
-        <h1 class="nr-pos">NextRound style guide</h1>
-        <p class="nr-tagline">The look, in one place</p>
+      <main class="nr-screen sg">
+        <header class="sg-head">
+          <div class="nr-brand">
+            <div class="nr-mark" aria-hidden="true">💪</div>
+            <div class="nr-wordmark" aria-label="NextRound">
+              <span class="nr-numeral">Next</span><span class="nr-numeral">Round</span>
+            </div>
+          </div>
+          <h1 class="sg-title">Style guide</h1>
+          <p class="sg-lead">
+            The "Varsity 70s" look: sporty, collegiate, full-colour. This page is built from the same CSS as the app
+            and the landing page (<code>tokens.css</code> and <code>components.css</code>), so what you see here is
+            what ships. Decisions are recorded on issue #3.
+          </p>
+        </header>
+
+        <section class="sg-section" id="palette">
+          <h2 class="sg-h">Palette</h2>
+          <div id="swatches" class="sg-swatches"></div>
+          <h3 class="sg-h3">Contrast the design relies on</h3>
+          <p class="sg-note">
+            Computed in the page from the live token values. The unit tests check the same pairs. Text needs 4.5:1.
+            The work and rest screens also differ in lightness, not only hue.
+          </p>
+          <table id="contrast" class="sg-table"></table>
+        </section>
+
+        <section class="sg-section" id="type">
+          <h2 class="sg-h">Type</h2>
+          <div class="sg-specimens">
+            <div class="sg-specimen">
+              <div class="sg-specimen__name">Graduate 400</div>
+              <div class="sg-specimen__use">Banners, headings, buttons, setup questions, position text</div>
+              <div class="sg-graduate">How long for each? Interval 3 of 8</div>
+            </div>
+            <div class="sg-specimen">
+              <div class="sg-specimen__name">Oswald 700</div>
+              <div class="sg-specimen__use">Countdown, total time, stepper values, up-next, wordmark, cheer</div>
+              <div class="sg-oswald" id="oswald-digits"></div>
+            </div>
+            <div class="sg-specimen">
+              <div class="sg-specimen__name">System sans</div>
+              <div class="sg-specimen__use">Small utility text: the install notice and the wake-lock warning</div>
+              <div class="sg-system">Install this app: tap Share, then Add to Home Screen.</div>
+            </div>
+          </div>
+          <h3 class="sg-h3">Scale</h3>
+          <table id="scale" class="sg-table"></table>
+        </section>
+
+        <section class="sg-section" id="surfaces">
+          <h2 class="sg-h">Surfaces and stripes</h2>
+          <p class="sg-note">
+            Put <code>data-surface</code> on the page root. It sets the background, text colour, numeral colour and the
+            stripe colours. Mustard is always the middle band, and the outer bands are chosen to show against each
+            background.
+          </p>
+          <div id="surface-list" class="sg-surfaces"></div>
+        </section>
+
+        <section class="sg-section" id="components">
+          <h2 class="sg-h">Components</h2>
+
+          <h3 class="sg-h3">Banners</h3>
+          <div class="sg-panel" data-surface="work">
+            <span class="nr-banner nr-banner--work">Work</span>
+            <span class="nr-banner nr-banner--rest">Rest</span>
+            <span class="nr-banner nr-banner--lead">Get ready</span>
+          </div>
+
+          <h3 class="sg-h3">Buttons</h3>
+          <div class="sg-panel" data-surface="cream">
+            <button class="nr-btn" type="button">Start</button>
+            <div class="nr-controls" style="margin-top: 0">
+              <button class="nr-btn nr-btn--quiet nr-btn--ghost" type="button">Stop</button>
+              <button class="nr-btn nr-btn--quiet nr-btn--wide" type="button">Pause</button>
+            </div>
+          </div>
+          <div class="sg-panel" data-surface="work">
+            <div class="nr-controls" style="margin-top: 0">
+              <button class="nr-btn nr-btn--quiet nr-btn--ghost" type="button">Stop</button>
+              <button class="nr-btn nr-btn--quiet nr-btn--wide" type="button">Pause</button>
+            </div>
+          </div>
+          <p class="sg-note">Start is the only chunky button. Pause and Stop are quiet options, on every surface.</p>
+
+          <h3 class="sg-h3">Setup rows and stepper</h3>
+          <div class="sg-panel" data-surface="cream">
+            <div class="nr-row">
+              <span class="nr-row__label">How many intervals?</span>
+              <div class="nr-stepper">
+                <button class="nr-stepper__btn" type="button" aria-label="Fewer">-</button>
+                <output class="nr-stepper__value" data-digits="8"></output>
+                <button class="nr-stepper__btn" type="button" aria-label="More">+</button>
+              </div>
+            </div>
+            <div class="nr-row">
+              <span class="nr-row__label">How long for each?</span>
+              <div class="nr-stepper">
+                <button class="nr-stepper__btn" type="button" aria-label="Shorter">-</button>
+                <output class="nr-stepper__value" data-digits="0:45"></output>
+                <button class="nr-stepper__btn" type="button" aria-label="Longer">+</button>
+              </div>
+            </div>
+            <div class="nr-total">
+              <span class="nr-total__label">Total workout time</span>
+              <div class="nr-numeral nr-numeral--total sg-total" data-digits="7:45"></div>
+            </div>
+          </div>
+
+          <h3 class="sg-h3">Running screen pieces</h3>
+          <div class="sg-grid">
+            <div class="sg-panel" data-surface="work">
+              <div class="nr-pos">Interval 3 of 8</div>
+              <div class="nr-numeral nr-numeral--count sg-count" data-digits="0:32"></div>
+              <div class="nr-progress" style="--nr-progress: 0.29"><i></i></div>
+              <div class="nr-up-next">
+                <span class="nr-up-next__label">Up next</span>
+                <span class="nr-up-next__name">Rest 3</span>
+              </div>
+            </div>
+            <div class="sg-panel" data-surface="rest">
+              <div class="nr-pos">Rest 3 of 7</div>
+              <div class="nr-numeral nr-numeral--count sg-count" data-digits="0:11"></div>
+              <div class="nr-progress" style="--nr-progress: 0.27"><i></i></div>
+              <div class="nr-up-next">
+                <span class="nr-up-next__label">Up next</span>
+                <span class="nr-up-next__name">Interval 4</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sg-h3">Digit cells</h3>
+          <p class="sg-note">
+            Oswald's digits are not all the same width, so each digit sits in a fixed-width cell. The two rows below
+            have different digits but the same width, so a ticking countdown does not shift sideways.
+          </p>
+          <div class="sg-panel" data-surface="work">
+            <div class="nr-numeral nr-numeral--count sg-count" data-digits="1:11"></div>
+            <div class="nr-numeral nr-numeral--count sg-count" data-digits="0:00"></div>
+          </div>
+
+          <h3 class="sg-h3">Cheer</h3>
+          <div class="sg-panel" data-surface="cream">
+            <h2 class="nr-cheer" style="margin: 0 auto; font-size: min(var(--nr-text-cheer), 14vw)">
+              <span class="nr-numeral">Workout done,</span><span class="nr-numeral">great job</span>
+            </h2>
+          </div>
+
+          <h3 class="sg-h3">Notices</h3>
+          <div class="sg-panel" data-surface="cream">
+            <div class="nr-notice" role="alert">
+              <span>Could not keep the screen on. Keep your screen awake yourself.</span>
+              <button class="nr-notice__action" type="button">OK</button>
+            </div>
+            <div class="nr-install">
+              <span>Install this app: tap Share, then Add to Home Screen.</span>
+              <button class="nr-install__action" type="button">Dismiss</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-section" id="motion">
+          <h2 class="sg-h">Motion</h2>
+          <p class="sg-note">
+            Every animation switches off when the system asks for reduced motion. Try these, then turn that setting on
+            to see them stop.
+          </p>
+
+          <h3 class="sg-h3">Pause veil</h3>
+          <div class="sg-frame">
+            <div class="nr-page sg-demo-page" data-surface="work" id="veil-demo" data-paused="false">
+              <div class="nr-screen sg-demo-screen">
+                <span class="nr-banner nr-banner--work">Work</span>
+                <div class="nr-pos">Interval 3 of 8</div>
+                <div class="nr-numeral nr-numeral--count sg-count" data-digits="0:32"></div>
+                <div class="nr-controls">
+                  <button class="nr-btn nr-btn--quiet nr-btn--ghost" type="button">Stop</button>
+                  <button class="nr-btn nr-btn--quiet nr-btn--wide" type="button" id="veil-toggle">Pause</button>
+                </div>
+              </div>
+              <div class="nr-veil">
+                <span class="nr-banner nr-banner--work nr-veil__banner">Paused</span>
+                <div class="nr-veil__hint">Tap Resume to keep going</div>
+              </div>
+            </div>
+          </div>
+          <p class="sg-note">The veil fades in over the screen you are on. It does not wipe.</p>
+
+          <h3 class="sg-h3">Stripe wipe</h3>
+          <div class="sg-frame" id="wipe-frame">
+            <div class="nr-page sg-demo-page" data-surface="work" id="wipe-demo">
+              <div class="nr-screen sg-demo-screen">
+                <span class="nr-banner nr-banner--work" id="wipe-banner">Work</span>
+                <div class="nr-numeral nr-numeral--count sg-count" data-digits="0:32"></div>
+              </div>
+            </div>
+          </div>
+          <div class="sg-buttons">
+            <button class="nr-btn nr-btn--quiet" type="button" id="wipe-go" style="min-height: 52px; padding: 0 20px">
+              Play wipe (work to rest, and back)
+            </button>
+            <button class="nr-btn nr-btn--quiet" type="button" id="enter-go" style="min-height: 52px; padding: 0 20px">
+              Replay banner drop-in
+            </button>
+          </div>
+
+          <h3 class="sg-h3">Done screen</h3>
+          <div class="sg-frame sg-frame--tall">
+            <div class="nr-page sg-demo-page" data-surface="cream">
+              <div class="nr-confetti-field" id="confetti" aria-hidden="true"></div>
+              <div class="nr-screen nr-done sg-demo-screen">
+                <div class="nr-done__mid">
+                  <div class="nr-mark nr-mark--lg nr-bounce" aria-hidden="true">💪</div>
+                  <h2 class="nr-cheer" style="font-size: min(var(--nr-text-cheer), 9vw)">
+                    <span class="nr-numeral nr-pop">Workout done,</span
+                    ><span class="nr-numeral nr-pop nr-pop--late">great job</span>
+                  </h2>
+                  <div class="nr-total">
+                    <span class="nr-total__label">Total workout time</span>
+                    <div class="nr-numeral nr-numeral--total nr-pop nr-pop--skew sg-total" data-digits="7:50"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </body>
