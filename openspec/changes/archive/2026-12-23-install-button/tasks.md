@@ -18,9 +18,9 @@
 
 ## 5. QA
 
-- [ ] 5.1 (you) On a laptop in desktop Chrome, run `npm run build` and `npm run preview`, open http://localhost:4173/NextRound/, check the landing page, press Install and open the installed app, and check "Open in your browser"
+- [x] 5.1 (you) On a laptop in desktop Chrome, run `npm run build` and `npm run preview`, open http://localhost:4173/NextRound/, check the landing page, press Install and open the installed app, and check "Open in your browser"
 - [ ] 5.2 (you) After the merge, on the live site, install from the landing page on an Android phone, check the Add to Home Screen steps on an iPhone and open the installed app, and tell me the result so the issue can be closed
 
 ## 6. Archive
 
-- [ ] 6.1 (agent) Run `openspec archive` for this change after 5.1 passes and before merging, and verify the change moves to the archive. Task 5.2 can only be done on the live site after the merge, so it stays open and is tracked on issue #22, which the pull request references with `Refs #22` and not `Fixes`
+- [x] 6.1 (agent) Run `openspec archive` for this change after 5.1 passes and before merging, and verify the change moves to the archive. Task 5.2 can only be done on the live site after the merge, so it stays open and is tracked on issue #22, which the pull request references with `Refs #22` and not `Fixes`
