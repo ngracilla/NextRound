@@ -5,9 +5,9 @@
 
 ## 2. Setup screen
 
-- [ ] 2.1 (agent) Build the setup screen in `src/setup/` and use it in `src/app.tsx`: the wordmark, the three rows with steppers (a held button repeats), the total, and Start with `onStart`, and verify in headless Chrome at 360px and 1280px wide that it matches the style guide
-- [ ] 2.2 (agent) Make the total numeral shrink to fit when it passes five characters, and verify in headless Chrome at 360px wide that the longest total (99 intervals of 59:55 with 59:55 rest) fits on screen
-- [ ] 2.3 (agent) Save on every change and on Start, load on launch, and verify in headless Chrome that a changed count survives a reload, that clearing storage shows the starter values, and that a damaged record shows the starter values
+- [x] 2.1 (agent) Build the setup screen in `src/setup/` and use it in `src/app.tsx`: the wordmark, the three rows with steppers (a held button repeats), the total, and Start with `onStart`, and verify in headless Chrome at 360px and 1280px wide that it matches the style guide
+- [x] 2.2 (agent) Make the total numeral shrink to fit when it passes five characters, and verify in headless Chrome at 360px wide that the longest total (99 intervals of 59:55 with 59:55 rest) fits on screen
+- [x] 2.3 (agent) Save on every change and on Start, load on launch, and verify in headless Chrome that a changed count survives a reload, that clearing storage shows the starter values, and that a damaged record shows the starter values
 
 ## 3. Docs
 

@@ -214,9 +214,11 @@
   line-height: 0.86;
 }
 
-/* the total workout time, on setup and done */
+/* the total workout time, on setup and done. --nr-total-em is the text's width in em
+   (digit cells are 0.56em, a colon about 0.32em); a long total shrinks to fit the screen. */
 .nr-numeral--total {
-  font-size: var(--nr-numeral-total);
+  font-size: min(var(--nr-numeral-total), calc(min(86vw, 800px) / var(--nr-total-em, 2)));
+  white-space: nowrap;
 }
 
 /* ---------- setup ---------- */
@@ -286,11 +288,13 @@
 
 .nr-stepper {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--nr-space-3);
+  gap: var(--nr-space-2);
 }
 
 .nr-stepper__btn {
+  flex: none;
   width: 46px;
   height: 46px;
   border: 0;
@@ -304,13 +308,25 @@
   font-weight: 700;
 }
 
+.nr-stepper__btn {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nr-stepper__btn:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
 .nr-stepper__btn:focus-visible {
   outline: 3px solid var(--nr-mustard);
   outline-offset: 3px;
 }
 
 .nr-stepper__value {
-  min-width: 4ch;
+  min-width: 2.6em;
+  white-space: nowrap;
   color: var(--nr-orange);
   font-family: var(--nr-font-numeral);
   font-size: 34px;
