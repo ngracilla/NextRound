@@ -3,15 +3,15 @@
 .sg {
   width: min(100%, 980px);
   margin: 0 auto;
-  padding: var(--nr-space-5) var(--nr-space-4) var(--nr-space-6);
-  gap: var(--nr-space-6);
+  padding: var(--nr-space-6) var(--nr-space-4) 120px;
+  gap: 96px;
 }
 
 .sg-head {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--nr-space-3);
+  gap: var(--nr-space-5);
   text-align: center;
 }
 
@@ -22,15 +22,15 @@
   text-transform: uppercase;
 }
 
-.sg-lead,
-.sg-note {
+.sg .sg-lead,
+.sg .sg-note {
   max-width: 62ch;
   font-size: var(--nr-text-small);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.sg-note {
-  margin: var(--nr-space-2) 0 var(--nr-space-3);
+.sg .sg-note {
+  margin: var(--nr-space-3) 0 var(--nr-space-5);
 }
 
 .sg code {
@@ -42,9 +42,9 @@
   flex-direction: column;
 }
 
-.sg-h {
-  margin-bottom: var(--nr-space-4);
-  padding-bottom: var(--nr-space-2);
+.sg .sg-h {
+  margin: 0 0 var(--nr-space-6);
+  padding-bottom: var(--nr-space-3);
   border-bottom: var(--nr-border) solid var(--nr-ink);
   font-family: var(--nr-font-display);
   font-size: var(--nr-text-up-next);
@@ -52,8 +52,8 @@
   text-transform: uppercase;
 }
 
-.sg-h3 {
-  margin: var(--nr-space-5) 0 var(--nr-space-2);
+.sg .sg-h3 {
+  margin: var(--nr-space-6) 0 var(--nr-space-4);
   font-family: var(--nr-font-display);
   font-size: var(--nr-text-question);
   font-weight: 400;
@@ -63,7 +63,7 @@
 .sg-swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--nr-space-3);
+  gap: var(--nr-space-4);
 }
 
 .sg-swatch {
@@ -108,7 +108,7 @@
 
 .sg-table th,
 .sg-table td {
-  padding: var(--nr-space-2) var(--nr-space-3);
+  padding: var(--nr-space-3) var(--nr-space-3);
   border-bottom: 2px solid rgb(46 27 16 / 0.2);
   text-align: left;
   vertical-align: middle;
@@ -143,11 +143,11 @@
 .sg-specimens {
   display: flex;
   flex-direction: column;
-  gap: var(--nr-space-4);
+  gap: var(--nr-space-5);
 }
 
 .sg-specimen {
-  padding: var(--nr-space-4);
+  padding: var(--nr-space-5);
   border: 3px solid var(--nr-ink);
   border-radius: var(--nr-radius-md);
 }
@@ -168,6 +168,8 @@
 }
 
 .sg-oswald {
+  font-family: var(--nr-font-numeral);
+  font-weight: 700;
   font-size: clamp(48px, 14vw, 96px);
   line-height: 1.05;
 }
@@ -216,7 +218,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--nr-space-4);
-  padding: var(--nr-space-5) var(--nr-space-4);
+  padding: var(--nr-space-6) var(--nr-space-4);
   border: 3px solid var(--nr-ink);
   border-radius: var(--nr-radius-md);
   background: var(--nr-bg);
@@ -224,7 +226,7 @@
 }
 
 .sg-panel + .sg-panel {
-  margin-top: var(--nr-space-3);
+  margin-top: var(--nr-space-4);
 }
 
 .sg-grid {
@@ -284,8 +286,8 @@
 .sg-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--nr-space-3);
-  margin-top: var(--nr-space-3);
+  gap: var(--nr-space-4);
+  margin-top: var(--nr-space-5);
 }
 
 /* children of the running-screen panels fill the panel width, as they do on the real screen */
