@@ -3,10 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff3d6" />
+    <meta name="description" content="NextRound: an interval timer for workouts. Install it as an app." />
+    <meta name="apple-mobile-web-app-title" content="NextRound" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>NextRound</title>
+    <script type="module" src="/src/landing.ts"></script>
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body style="margin: 0">
+    <div class="nr-page" data-surface="cream">
+      <main class="nr-screen nr-landing">
+        <div class="nr-landing__mid">
+          <div class="nr-brand">
+            <div class="nr-mark" aria-hidden="true">💪</div>
+            <h1 class="nr-wordmark" aria-label="NextRound">
+              <span class="nr-numeral" aria-hidden="true">Next</span><span class="nr-numeral" aria-hidden="true">Round</span>
+            </h1>
+          </div>
+          <p class="nr-tagline">Let's get this done!</p>
+        </div>
+
+        <div class="nr-landing__actions">
+          <button class="nr-btn" type="button" id="install" disabled>Install app</button>
+          <p class="nr-landing__note" id="install-note" role="status">Checking whether your browser can install it…</p>
+          <ol class="nr-steps" id="ios-steps" hidden>
+            <li>Tap the <strong>Share</strong> button in your browser's toolbar.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>. NextRound is now on your home screen.</li>
+          </ol>
+          <a class="nr-landing__link" id="open-app" href="app.html">Open in your browser</a>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

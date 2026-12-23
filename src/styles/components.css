@@ -480,6 +480,77 @@
   text-decoration: underline;
 }
 
+/* ---------- landing page ---------- */
+
+.nr-landing__mid {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nr-space-3);
+}
+
+/* the badge and wordmark are larger here than on the setup screen */
+.nr-landing .nr-mark {
+  width: clamp(88px, 24vw, 120px);
+  height: clamp(88px, 24vw, 120px);
+  font-size: clamp(52px, 14vw, 70px);
+}
+
+.nr-landing .nr-wordmark {
+  font-size: clamp(56px, 17vw, 96px);
+}
+
+.nr-landing .nr-tagline {
+  font-size: clamp(15px, 4vw, 20px);
+}
+
+.nr-landing__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--nr-space-3);
+}
+
+.nr-landing__note {
+  min-height: 2.6em;
+  font-size: var(--nr-text-small);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.nr-landing__link {
+  padding: var(--nr-space-2);
+  color: inherit;
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-small);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.nr-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+  transform: none;
+  box-shadow: var(--nr-shadow-hard);
+}
+
+/* numbered steps, such as how to add the app to the iOS home screen */
+.nr-steps {
+  margin: 0;
+  padding: var(--nr-space-3) var(--nr-space-4) var(--nr-space-3) 2.2em;
+  border: 3px solid var(--nr-ink);
+  border-radius: var(--nr-radius-md);
+  font-size: var(--nr-text-small);
+  line-height: 1.5;
+}
+
+.nr-steps > li + li {
+  margin-top: var(--nr-space-2);
+}
+
 /* ---------- pause veil: fades over the running screen ---------- */
 
 .nr-veil {

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- The app icon: the badge on cream with the three-stripe trim. Drawn at 512 CSS pixels and saved
+     at other sizes by scripts/make-icons.mjs. The colours are the tokens in src/styles/tokens.css. -->
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: #fff3d6; }
+  .stripes { position: absolute; left: 0; right: 0; height: 48px; }
+  .stripes.top { top: 0; background: linear-gradient(#c2410c 0 16px, #e3a21a 16px 32px, #14525c 32px 48px); }
+  .stripes.bottom { bottom: 0; background: linear-gradient(#14525c 0 16px, #e3a21a 16px 32px, #c2410c 32px 48px); }
+  /* the badge stays well inside the middle 80%, where platforms may crop a maskable icon */
+  .badge {
+    position: absolute; left: 106px; top: 106px; width: 300px; height: 300px; border-radius: 50%;
+    background: #e3a21a; box-shadow: 0 0 0 14px #2e1b10;
+    display: grid; place-items: center; font-size: 190px; line-height: 1;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+</style>
+<div class="stripes top"></div>
+<div class="badge">💪</div>
+<div class="stripes bottom"></div>
