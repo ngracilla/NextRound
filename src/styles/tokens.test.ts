@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { contrast, declarations, resolve } from './contrast.ts'
+import { PAIRS } from './contrast-pairs.ts'
 
 const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
 
@@ -70,6 +71,14 @@ describe('stripes', () => {
 
     it(`mustard is the middle band on the ${name} surface`, () => {
       expect(surface(name).stripes[1]).toBe(hex('--nr-mustard'))
+    })
+  }
+})
+
+describe('the contrast pairs shown on the style guide', () => {
+  for (const pair of PAIRS) {
+    it(`${pair.label} is at least ${pair.min}:1`, () => {
+      expect(contrast(hex(pair.fg), hex(pair.bg))).toBeGreaterThanOrEqual(pair.min)
     })
   }
 })

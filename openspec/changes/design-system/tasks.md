@@ -20,7 +20,7 @@
 
 ## 4. Style guide page
 
-- [ ] 4.1 (agent) Add `style-guide.html` as a second Vite page entry importing the shared CSS with no Preact, and verify the build emits it and it loads at `/NextRound/style-guide.html` from a local preview
+- [x] 4.1 (agent) Add `style-guide.html` as a second Vite page entry importing the shared CSS with no Preact, and verify the build emits it and it loads at `/NextRound/style-guide.html` from a local preview
 - [ ] 4.2 (agent) Show the palette swatches with hex values and contrast numbers computed in the page, and verify the numbers match the unit test
 - [ ] 4.3 (agent) Show the type scale, every component, the stripes on each background and the pause veil, and verify nothing is missing against the component list in proposal.md
 
