@@ -1,7 +1,7 @@
 ## 1. Installable app
 
 - [x] 1.1 (agent) Add the icon generator in `scripts/` that draws the badge on cream and saves PNGs with headless Chrome, generate the 192, 512, maskable 512 and Apple 180 icons into `public/`, add a test that reads each PNG's size, and verify `npm test` passes and the icons look right when viewed
-- [ ] 1.2 (agent) Move the app to `app.html`, make `index.html` a placeholder landing page, build all three pages, and set the full manifest (name, `start_url` to `app.html`, scope, standalone, colours, icons) with the Apple icon and theme-colour tags on each page, and verify the built manifest and pages, that the app loads at `/NextRound/app.html` from a local preview, and that Chrome's own installability check reports no errors
+- [x] 1.2 (agent) Move the app to `app.html`, make `index.html` a placeholder landing page, build all three pages, and set the full manifest (name, `start_url` to `app.html`, scope, standalone, colours, icons) with the Apple icon and theme-colour tags on each page, and verify the built manifest and pages, that the app loads at `/NextRound/app.html` from a local preview, and that Chrome's own installability check reports no errors
 
 ## 2. Install logic
 
