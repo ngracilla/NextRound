@@ -1,6 +1,6 @@
 ## 1. Engine
 
-- [ ] 1.1 (agent) Add `isFinalCountdown` to `src/engine/plan.ts` with tests (lead-in, 6 left is false, 5 left is true, the last second, a 3-second rest, a 45-second interval), and verify `npm test` passes and `npm run build` still accepts the engine boundary
+- [x] 1.1 (agent) Add `isFinalCountdown` to `src/engine/plan.ts` with tests (lead-in, 6 left is false, 5 left is true, the last second, a 3-second rest, a 45-second interval), and verify `npm test` passes and `npm run build` still accepts the engine boundary
 
 ## 2. Cues
 
