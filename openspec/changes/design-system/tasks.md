@@ -26,9 +26,9 @@
 
 ## 5. App and docs
 
-- [ ] 5.1 (agent) Import the stylesheet in the app entry and apply the base page styles, and verify `npm run build` and `npm test` pass and the app still loads at `/NextRound/`
-- [ ] 5.2 (agent) Record the conventions in AGENTS.md (use tokens, never raw colours; where styles live; the style guide is the reference) and verify the commands section is still accurate
-- [ ] 5.3 (agent) Update README.md with the style guide link and the new status, and verify the link works from a local preview
+- [x] 5.1 (agent) Import the stylesheet in the app entry and apply the base page styles, and verify `npm run build` and `npm test` pass and the app still loads at `/NextRound/`
+- [x] 5.2 (agent) Record the conventions in AGENTS.md (use tokens, never raw colours; where styles live; the style guide is the reference) and verify the commands section is still accurate
+- [x] 5.3 (agent) Update README.md with the style guide link and the new status, and verify the link works from a local preview
 
 ## 6. Finish
 
