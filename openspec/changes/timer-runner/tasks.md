@@ -1,7 +1,7 @@
 ## 1. Engine
 
-- [ ] 1.1 (agent) Add `src/engine/plan.ts` with `buildPlan` and `at`, and tests for each phase-sequence, position, next-up and display-rounding scenario in `specs/timer-runner/spec.md` (three intervals with rest, zero rest, one interval, the lead-in, exact boundaries, past the end), and verify `npm test` passes and `npm run build` still accepts the engine boundary
-- [ ] 1.2 (agent) Add `src/engine/session.ts` with `start`, `pause`, `resume` and `elapsedMs`, and tests for the pause and resume, pause-in-lead-in and total-time scenarios, and verify `npm test` passes
+- [x] 1.1 (agent) Add `src/engine/plan.ts` with `buildPlan` and `at`, and tests for each phase-sequence, position, next-up and display-rounding scenario in `specs/timer-runner/spec.md` (three intervals with rest, zero rest, one interval, the lead-in, exact boundaries, past the end), and verify `npm test` passes and `npm run build` still accepts the engine boundary
+- [x] 1.2 (agent) Add `src/engine/session.ts` with `start`, `pause`, `resume` and `elapsedMs`, and tests for the pause and resume, pause-in-lead-in and total-time scenarios, and verify `npm test` passes
 
 ## 2. Screens
 
