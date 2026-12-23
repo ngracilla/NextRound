@@ -17,4 +17,4 @@
 ## 4. QA and archive
 
 - [x] 4.1 (you) On a laptop in responsive mode, run a short workout (for example 3 intervals of 10 seconds with 5 seconds rest) from Start to done, check pause and resume, Stop in each phase, and the done screen's button; if you can, also check on a phone, including switching to another app and back
-- [ ] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
+- [x] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
