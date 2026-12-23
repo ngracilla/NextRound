@@ -8,8 +8,9 @@ This is the core of the app: run a configured workout and see where you are. It 
 - Add the running screens, built from the design system: the lead-in ("Get ready"), work, rest and done. Each shows the time left as the biggest thing on screen, a banner, the position ("Interval 3 of 8", "Rest 3 of 7"), a progress bar and an up-next line.
 - Add Pause and Stop, visible at every point including the lead-in. Pause becomes Resume while paused and the screen shows the pause veil.
 - Work out the time left from timestamps, so the display is right after the tab was hidden.
-- The done screen shows the total time including the lead-in and excluding paused time, and stays until the user returns to the start screen.
-- Left to #7: the stripe wipe between screens, the banner drop-in, the countdown ticks and the done-screen motion. Screens change instantly in this slice.
+- Phase changes use the design system's stripe wipe, in the colours of the screen that follows. With reduced motion the screen changes at once.
+- The done screen shows the total workout time (the lead-in and any paused time are not counted) and stays until the user returns to the start screen.
+- Left to #7: the banner drop-in, the lead-in and final-countdown ticks, and the done-screen motion (pop, bounce, confetti).
 
 ## Capabilities
 

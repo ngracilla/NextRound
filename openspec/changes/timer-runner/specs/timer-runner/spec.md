@@ -93,8 +93,27 @@ The system SHALL show Pause and Stop at every point of a workout, including the 
 - **WHEN** the user presses Stop during any phase, paused or not
 - **THEN** the workout ends and the setup screen shows with the saved settings
 
+### Requirement: Screen changes
+The system SHALL play the stripe wipe when the phase changes while a workout runs, in the colours of the screen that follows, and the new screen SHALL show once the wipe covers the old one. Starting, Stop and the done screen's return button SHALL change screens at once. With reduced motion on, every screen change is at once.
+
+#### Scenario: Work to rest
+- **WHEN** a work interval ends and rest is above zero
+- **THEN** the wipe plays in the rest colours and the rest screen shows
+
+#### Scenario: Last interval to done
+- **WHEN** the final work interval ends
+- **THEN** the wipe plays in the done colours and the done screen shows
+
+#### Scenario: Reduced motion
+- **WHEN** the system asks for reduced motion and a phase changes
+- **THEN** the new screen shows at once with no wipe
+
+#### Scenario: Time stays right through a wipe
+- **WHEN** a wipe plays at the start of a phase
+- **THEN** the new screen shows the time left that is correct for the elapsed time, not the full length of the phase
+
 ### Requirement: Completion
-The system SHALL show a done screen after the final work interval ends. It shows the total workout time, which includes the lead-in and excludes any time paused, and it stays until the user chooses to return to the start screen.
+The system SHALL show a done screen after the final work interval ends. It shows the total workout time, which is the interval and rest time only, with neither the lead-in nor any time paused, and it stays until the user chooses to return to the start screen.
 
 #### Scenario: Workout finished
 - **WHEN** the final work interval reaches zero
@@ -102,7 +121,7 @@ The system SHALL show a done screen after the final work interval ends. It shows
 
 #### Scenario: Total time
 - **WHEN** a workout of 8 intervals of 45 seconds with 15 seconds rest finishes, having been paused for a minute
-- **THEN** the done screen shows 7:50, being 7:45 plus the 5-second lead-in and not the minute paused
+- **THEN** the done screen shows 7:45, the same as the total on the setup screen
 
 #### Scenario: Staying on the done screen
 - **WHEN** the done screen has been shown for any length of time
