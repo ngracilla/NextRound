@@ -207,10 +207,12 @@
   transform: skewX(var(--nr-slant));
 }
 
-/* the running countdown */
+/* the running countdown. --nr-count-em is the text's width in em, so a long value such as
+   10:00 shrinks to fit the screen instead of wrapping. */
 .nr-numeral--count {
   margin: clamp(10px, 3dvh, 32px) 0 clamp(26px, 6dvh, 60px);
-  font-size: var(--nr-numeral-count);
+  font-size: min(var(--nr-numeral-count), calc(min(100vw - 40px, 760px) / var(--nr-count-em, 2)));
+  white-space: nowrap;
   line-height: 0.86;
 }
 
@@ -353,6 +355,10 @@
 }
 
 /* ---------- running screen ---------- */
+
+.nr-run > .nr-banner {
+  align-self: center;
+}
 
 .nr-pos {
   font-family: var(--nr-font-display);

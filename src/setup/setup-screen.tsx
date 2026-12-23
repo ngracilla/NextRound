@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks'
 import { LIMITS, STARTER, formatLength, step, totalSeconds, type Field, type Settings } from '../engine/index.ts'
 import { loadSettings, saveSettings } from '../storage/settings-store.ts'
-import { digitsHtml } from '../styles/digits.ts'
+import { clockWidthEm, digitsHtml } from '../styles/digits.ts'
 import { StepperButton } from './stepper-button.tsx'
 
 interface Row {
@@ -40,8 +40,6 @@ export function SetupScreen({ onStart }: Props) {
   }
 
   const total = formatLength(totalSeconds(settings))
-  // width of the total in em, so a long one can shrink to fit (see .nr-numeral--total)
-  const totalEm = (total.match(/\d/g)?.length ?? 0) * 0.56 + (total.match(/:/g)?.length ?? 0) * 0.32
 
   return (
     <main class="nr-screen">
@@ -81,7 +79,7 @@ export function SetupScreen({ onStart }: Props) {
           class="nr-numeral nr-numeral--total"
           role="status"
           aria-label={`Total workout time ${total}`}
-          style={{ '--nr-total-em': totalEm }}
+          style={{ '--nr-total-em': clockWidthEm(total) }}
           dangerouslySetInnerHTML={{ __html: digitsHtml(total) }}
         />
       </div>
