@@ -12,7 +12,7 @@
 
 ## 3. Docs
 
-- [ ] 3.1 (agent) Update `README.md` (status and what Start does) and verify the text matches what the app does
+- [x] 3.1 (agent) Update `README.md` (status and what Start does) and verify the text matches what the app does
 
 ## 4. QA and archive
 
