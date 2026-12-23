@@ -5,12 +5,12 @@
 ## 2. Cues
 
 - [x] 2.1 (agent) Drop the banner in at each phase change and tick the number during the lead-in and the final countdown, and verify in headless Chrome with `getAnimations()` that the banner animates once per phase, the number animates at 5, 4, 3, 2 and 1 and not at 6, a 3-second rest animates at every second, and nothing animates while paused
-- [ ] 2.2 (agent) Add the done-screen celebration: pop, bounce, confetti and the count-up, and verify in headless Chrome that confetti is present, the animations are running, and the total ends at the workout total (for example 7:45)
-- [ ] 2.3 (agent) Verify under reduced motion in headless Chrome that no animation runs through a whole workout, there is no confetti, and the done screen shows the final total at once
+- [x] 2.2 (agent) Add the done-screen celebration: pop, bounce, confetti and the count-up, and verify in headless Chrome that confetti is present, the animations are running, and the total ends at the workout total (for example 7:45)
+- [x] 2.3 (agent) Verify under reduced motion in headless Chrome that no animation runs through a whole workout, there is no confetti, and the done screen shows the final total at once
 
 ## 3. Docs
 
-- [ ] 3.1 (agent) Update `README.md` (status and what the cues are) and verify the text matches what the app does
+- [x] 3.1 (agent) Update `README.md` (status and what the cues are) and verify the text matches what the app does
 
 ## 4. QA and archive
 

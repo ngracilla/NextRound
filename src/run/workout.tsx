@@ -3,7 +3,6 @@ import {
   at,
   buildPlan,
   elapsedMs,
-  formatLength,
   isPaused,
   pause,
   resume,
@@ -12,6 +11,7 @@ import {
   type Moment,
   type Settings,
 } from '../engine/index.ts'
+import { Confetti } from './confetti.tsx'
 import { DoneScreen } from './done-screen.tsx'
 import { RunScreen } from './run-screen.tsx'
 
@@ -92,7 +92,10 @@ export function Workout({ settings, onExit }: Props) {
   return (
     <div class="nr-page" data-surface={surfaceOf(view)} data-paused={String(paused && !view.done)}>
       {view.done ? (
-        <DoneScreen total={formatLength(totalSeconds(settings))} onBack={onExit} />
+        <>
+          <Confetti />
+          <DoneScreen totalSec={totalSeconds(settings)} onBack={onExit} />
+        </>
       ) : (
         <>
           <RunScreen moment={view} paused={paused} onTogglePause={togglePause} onStop={onExit} />
