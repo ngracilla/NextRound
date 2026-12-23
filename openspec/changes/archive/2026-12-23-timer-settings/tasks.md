@@ -15,5 +15,5 @@
 
 ## 4. QA and archive
 
-- [ ] 4.1 (you) On a laptop in responsive mode, check first launch, each stepper (including holding a button and the edges), a reload keeping your values, and Clear site data returning to the starter values
-- [ ] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
+- [x] 4.1 (you) On a laptop in responsive mode, check first launch, each stepper (including holding a button and the edges), a reload keeping your values, and Clear site data returning to the starter values
+- [x] 4.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
