@@ -7,7 +7,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 (agent) Add Vitest with one sample test of a timing engine function and verify `npm test` passes from the command line
+- [x] 2.1 (agent) Add Vitest with one sample test of a timing engine function and verify `npm test` passes from the command line
 
 ## 3. Deploy
 
