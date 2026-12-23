@@ -11,3 +11,7 @@ Planning. There is no code yet. The first change, `add-fitness-timer`, has not b
 ## How we work
 
 Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec) in `openspec/`. An issue says what and why, an OpenSpec change says how, and one pull request implements it. The rules for people and coding agents are in [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE)
