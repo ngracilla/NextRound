@@ -9,12 +9,12 @@
 
 ## 3. Landing page
 
-- [ ] 3.1 (agent) Build the landing page (wordmark and badge, tagline, Install button, the message line, the "Open in your browser" link, and the iOS steps) and `src/landing.ts`, and verify in headless Chrome at 360px and 1280px wide that it matches the design system
-- [ ] 3.2 (agent) Verify in headless Chrome each button state: the install prompt opens when the browser's event is sent, the iOS steps show under iPhone emulation, the installed state shows in standalone display mode, the unavailable message shows after the wait when no event comes, and the "Open in your browser" link loads the app
+- [x] 3.1 (agent) Build the landing page (wordmark and badge, tagline, Install button, the message line, the "Open in your browser" link, and the iOS steps) and `src/landing.ts`, and verify in headless Chrome at 360px and 1280px wide that it matches the design system
+- [x] 3.2 (agent) Verify in headless Chrome each button state: the install prompt opens when the browser's event is sent, the iOS steps show under iPhone emulation, the installed state shows in standalone display mode, the unavailable message shows after the wait when no event comes, and the "Open in your browser" link loads the app
 
 ## 4. Docs
 
-- [ ] 4.1 (agent) Update `README.md` and `AGENTS.md` with the landing page, the app's new address and the preview addresses, and verify the addresses match what the build serves
+- [x] 4.1 (agent) Update `README.md` and `AGENTS.md` with the landing page, the app's new address and the preview addresses, and verify the addresses match what the build serves
 
 ## 5. QA
 
