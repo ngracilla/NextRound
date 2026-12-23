@@ -10,3 +10,172 @@
   width: 0.56em;
   text-align: center;
 }
+
+/* ---------- page frame and stripe trim ---------- */
+
+.nr-page,
+.nr-page *,
+.nr-page *::before,
+.nr-page *::after {
+  box-sizing: border-box;
+}
+
+.nr-page :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+.nr-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: var(--nr-stripe-height) 0;
+  background: var(--nr-bg);
+  color: var(--nr-fg);
+  font-family: var(--nr-font-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* three 8px bands along the top and bottom edges; the colours come from data-surface */
+.nr-page::before,
+.nr-page::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: var(--nr-stripe-height);
+  pointer-events: none;
+  background: linear-gradient(
+    var(--nr-stripe-dir, 180deg),
+    var(--nr-stripe-1) 0 calc(var(--nr-stripe-height) / 3),
+    var(--nr-stripe-2) calc(var(--nr-stripe-height) / 3) calc(var(--nr-stripe-height) * 2 / 3),
+    var(--nr-stripe-3) calc(var(--nr-stripe-height) * 2 / 3) var(--nr-stripe-height)
+  );
+}
+
+.nr-page::before {
+  top: 0;
+}
+
+.nr-page::after {
+  bottom: 0;
+  --nr-stripe-dir: 0deg;
+}
+
+.nr-screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nr-space-3);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--nr-space-4) var(--nr-space-4) max(var(--nr-space-4), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+  .nr-screen {
+    max-width: 880px;
+  }
+}
+
+/* ---------- banners ---------- */
+
+.nr-banner {
+  display: block;
+  padding: var(--nr-space-3) 34px;
+  background: var(--nr-mustard);
+  color: var(--nr-ink);
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-banner);
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  /* swallowtail ends, like a ribbon */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%, 20px 50%);
+}
+
+.nr-banner--work {
+  background: var(--nr-mustard);
+  color: var(--nr-ink);
+}
+
+.nr-banner--rest {
+  background: var(--nr-cream);
+  color: var(--nr-teal);
+}
+
+.nr-banner--lead {
+  background: var(--nr-ink);
+  color: var(--nr-cream);
+}
+
+/* ---------- buttons ---------- */
+
+.nr-btn {
+  width: 100%;
+  min-height: 76px;
+  border: var(--nr-border) solid var(--nr-ink);
+  border-radius: var(--nr-radius-lg);
+  background: var(--nr-orange);
+  box-shadow: var(--nr-shadow-hard);
+  color: var(--nr-cream);
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--nr-font-display);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nr-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--nr-ink);
+}
+
+.nr-btn:focus-visible {
+  outline: 3px solid var(--nr-mustard);
+  outline-offset: 3px;
+}
+
+/* Pause and Stop are options, not the main action: translucent, no hard shadow */
+.nr-btn--quiet {
+  width: auto;
+  min-height: 68px;
+  border: 3px solid var(--nr-quiet-border);
+  border-radius: var(--nr-radius-md);
+  background: var(--nr-quiet-bg);
+  box-shadow: none;
+  color: var(--nr-quiet-fg);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.nr-btn--quiet:active {
+  transform: none;
+  box-shadow: none;
+  background: var(--nr-quiet-border);
+}
+
+.nr-btn--ghost {
+  background: transparent;
+}
+
+.nr-controls {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  gap: var(--nr-space-3);
+  margin-top: auto;
+}
+
+.nr-controls .nr-btn--quiet {
+  flex: 1;
+}
+
+.nr-controls .nr-btn--wide {
+  flex: 2.2;
+}

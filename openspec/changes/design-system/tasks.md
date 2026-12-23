@@ -11,8 +11,8 @@
 
 ## 3. Components
 
-- [ ] 3.1 (agent) Create `src/styles/components.css` with the page frame and stripe trim driven by `data-surface`, and verify the three surfaces render the right colours in headless Chrome
-- [ ] 3.2 (agent) Add the banners (Work, Rest, Get ready), the primary button, the quiet Pause and Stop buttons, and verify each renders correctly in headless Chrome screenshots
+- [x] 3.1 (agent) Create `src/styles/components.css` with the page frame and stripe trim driven by `data-surface`, and verify the three surfaces render the right colours in headless Chrome
+- [x] 3.2 (agent) Add the banners (Work, Rest, Get ready), the primary button, the quiet Pause and Stop buttons, and verify each renders correctly in headless Chrome screenshots
 - [ ] 3.3 (agent) Add the setup row, stepper, total-time hero and progress bar, and verify the setup layout matches the prototype in a screenshot
 - [ ] 3.4 (agent) Add the outlined slanted numerals and the up-next block, and verify the countdown reads cleanly at phone and desktop widths
 - [ ] 3.5 (agent) Add the notices (wake-lock warning and install notice) in this style, and verify both render in headless Chrome
