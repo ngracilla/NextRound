@@ -6,7 +6,19 @@ It will be an installable, offline-capable web app (PWA) for Android and iOS, wi
 
 ## Status
 
-Planning. There is no code yet. The first change, `add-fitness-timer`, has not been created. The plan so far is in [docs/fitness-timer-handover.md](docs/fitness-timer-handover.md), and open questions are tracked in GitHub Issues.
+Early development. The project builds, tests and deploys, but the timer itself is not built yet. The plan is in [docs/fitness-timer-handover.md](docs/fitness-timer-handover.md), and the next steps are tracked in GitHub Issues.
+
+## Run it
+
+You need Node.js and npm.
+
+    npm ci
+    npm run dev       # dev server
+    npm test          # unit tests
+    npm run build     # production build in dist/
+    npm run preview   # serve the build at http://localhost:4173/NextRound/
+
+The app is built with Preact, TypeScript and Vite, and is deployed from `main` to GitHub Pages at https://ngracilla.github.io/NextRound/ (once Pages is turned on for the repository).
 
 ## How we work
 

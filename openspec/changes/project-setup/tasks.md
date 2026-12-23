@@ -17,7 +17,7 @@
 
 ## 4. Documentation
 
-- [ ] 4.1 (agent) Record the build, test, preview and layout commands and the storage-key prefix convention in AGENTS.md, and verify each command runs
+- [x] 4.1 (agent) Record the build, test, preview and layout commands and the storage-key prefix convention in AGENTS.md, and verify each command runs
 - [ ] 4.2 (agent) Update README.md with the status and how to run the project, and verify the steps work from a clean checkout
 
 ## 5. Finish

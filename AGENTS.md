@@ -2,9 +2,41 @@
 
 Web application for running a workout of timed intervals with rest between them. Changes are planned with OpenSpec in `openspec/`.
 
-## Commands, layout and conventions
+## Commands (run from the repository root)
 
-Not set yet. The stack is not chosen: add these sections when `design.md` records the choice.
+Install dependencies:
+
+    npm ci
+
+Run the dev server:
+
+    npm run dev
+
+Unit tests:
+
+    npm test
+
+Production build (type-checks the app and the timing engine, then builds):
+
+    npm run build
+
+Serve the production build locally, at http://localhost:4173/NextRound/:
+
+    npm run preview
+
+## Layout
+
+- `src/`: app code (Preact and TypeScript)
+- `src/engine/`: the timing engine, plain TypeScript with no UI or browser imports. Tests sit next to the code as `*.test.ts`.
+- `.github/workflows/ci-deploy.yml`: builds and tests every pull request, and deploys `main` to GitHub Pages
+- `openspec/`: specs and changes; `docs/`: handover and notes
+
+## Conventions
+
+- TypeScript strict mode. Keep the timing engine free of imports from outside `src/engine/`: `tsconfig.engine.json` rejects them, and `npm run build` checks it.
+- The site is served from `https://ngracilla.github.io/NextRound/`, so Vite's base is `/NextRound/`. Use relative or base-aware paths for assets.
+- Browser storage is shared with the account's other GitHub Pages sites: prefix every local storage key with `nextround:`.
+- Look up current dependency versions before adding or upgrading one, and pin them.
 
 ## Workflow
 
