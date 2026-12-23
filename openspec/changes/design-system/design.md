@@ -36,11 +36,11 @@ The build has two entries: `index.html` (the app) and `style-guide.html`. Both i
 Alternatives considered: a separate static-site folder with a copied stylesheet (two copies drift apart).
 
 ### Fonts self-hosted through packages
-Graduate (400) and Oswald (700) come from their `@fontsource` packages, which ship woff2 files for the Latin character set. Vite bundles and hashes them, and they join the precache. The packages already limit each file to Latin characters, so no custom subsetting step is added unless the measured size is a problem.
+Graduate (400) and Oswald (700) come from their `@fontsource` packages, which ship woff2 files for the Latin character set. Vite bundles and hashes them, and they join the precache. Only the woff2 files are referenced, not the packages' woff fallbacks. Measured size: Graduate 400 is 6.0 kB and Oswald 700 is 12.7 kB, about 18.7 kB in total. That is small enough that no custom subsetting step is needed.
 Alternatives considered: loading from a font service (breaks offline and leaks a request per visit); running a subsetting tool (more tooling for a small gain).
 
 ### Digit width
-The countdown must not shift sideways as digits change. The numerals use tabular figures. A task checks the measured width of every digit in the loaded font and, if they differ, falls back to fixed-width digit cells.
+The countdown must not shift sideways as digits change. Measured in headless Chrome at 200px, Oswald 700's digits are not all the same width (the "1" is 77px, the "0" is 110px) and the font has no tabular figures, so `font-variant-numeric: tabular-nums` changes nothing. Each digit is therefore wrapped in a fixed-width cell of 0.56em (`.nr-digit`, built with `digitsHtml()`), which is slightly wider than the widest digit. After the change, all ten cells measure the same.
 
 ### Contrast is tested, not asserted
 A unit test reads the tokens and asserts the contrast ratios the design depends on (text on each surface, banner text, the work-against-rest lightness gap). The style guide page shows the same numbers, computed in the page.
@@ -50,7 +50,7 @@ Every animation (wipe, veil, banner drop, tick, bounce, confetti) is defined in 
 
 ## Risks / Trade-offs
 
-- The font packages add weight to the precache → measure after install and record the size; subset further only if it is large.
+- The font packages add weight to the precache → measured at about 18.7 kB for both, so no further subsetting.
 - The prototype grew by successive edits and has dead rules (the rejected directions A, B and C) → port only the chosen direction, not the file.
 - The big outlined numerals use a text outline that may look heavy at small sizes → show them at several sizes on the style guide and let the developer review.
 - The prototype was only checked on a laptop → the style guide review is also on a laptop in responsive mode, as the developer prefers; real-device checks stay in the offline and install change.
