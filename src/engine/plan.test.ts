@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LEAD_IN_SEC, at, buildPlan, type Moment } from './plan.ts'
+import { LEAD_IN_SEC, at, buildPlan, isFinalCountdown, type Moment } from './plan.ts'
 import type { Settings } from './settings.ts'
 
 const s = (intervalCount: number, intervalSec: number, restSec: number): Settings => ({ intervalCount, intervalSec, restSec })
@@ -147,5 +147,47 @@ describe('the end', () => {
   it('is done at the end and any time after', () => {
     expect(at(plan, plan.totalMs).done).toBe(true)
     expect(at(plan, plan.totalMs + sec(3600)).done).toBe(true)
+  })
+})
+
+describe('final countdown', () => {
+  const plan = buildPlan(s(8, 45, 15))
+  const ticks = (t: number) => isFinalCountdown(at(plan, t))
+
+  it('does not tick in the lead-in', () => {
+    for (const t of [0, 1000, 2000, 3000, 4000]) expect(ticks(t)).toBe(false)
+  })
+
+  it('does not tick at 45 down to 4 in a 45-second interval', () => {
+    for (let left = 45; left >= 4; left--) expect(ticks(sec(5 + 45 - left))).toBe(false)
+  })
+
+  it('ticks at 3, 2 and 1 left, including the last second', () => {
+    for (let left = 3; left >= 1; left--) expect(ticks(sec(5 + 45 - left))).toBe(true)
+    expect(ticks(sec(50) - 1)).toBe(true)
+  })
+
+  it('ticks through the last 3 seconds of a rest too', () => {
+    const restStart = sec(5 + 45)
+    expect(ticks(restStart)).toBe(false) // 15 left
+    expect(ticks(restStart + sec(11))).toBe(false) // 4 left
+    expect(ticks(restStart + sec(12))).toBe(true) // 3 left
+  })
+
+  it('ticks at every second of a rest of 3 seconds or less, starting with the first', () => {
+    const short = buildPlan(s(2, 30, 3))
+    const restStart = sec(5 + 30)
+    for (const dt of [0, 1000, 2000]) expect(isFinalCountdown(at(short, restStart + dt))).toBe(true)
+  })
+
+  it('does not tick in a rest of 4 seconds until 3 are left', () => {
+    const four = buildPlan(s(2, 30, 4))
+    const restStart = sec(5 + 30)
+    expect(isFinalCountdown(at(four, restStart))).toBe(false)
+    expect(isFinalCountdown(at(four, restStart + sec(1)))).toBe(true)
+  })
+
+  it('does not tick on the done screen', () => {
+    expect(isFinalCountdown(at(plan, plan.totalMs))).toBe(false)
   })
 })

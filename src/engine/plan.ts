@@ -83,3 +83,16 @@ export function at(plan: Plan, elapsedMs: number): Moment {
   }
   return { done: true }
 }
+
+/** How many seconds from the end of a work or rest interval the number ticks. */
+export const FINAL_COUNTDOWN_SEC = 3
+
+/**
+ * True when the number on screen should tick: during the last 3 seconds of every work and rest
+ * interval, and not in the lead-in. An interval of 3 seconds or less is in its final countdown
+ * from its first second.
+ */
+export function isFinalCountdown(moment: Moment): boolean {
+  if (moment.done || moment.phase.kind === 'lead') return false
+  return moment.remainingSec <= FINAL_COUNTDOWN_SEC
+}

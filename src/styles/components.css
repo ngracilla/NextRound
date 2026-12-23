@@ -634,6 +634,11 @@
   animation-delay: 450ms;
 }
 
+/* the pop animation sets the transform, so a popping numeral uses the variant that keeps its slant */
+.nr-numeral.nr-pop {
+  animation-name: nr-pop-skew;
+}
+
 .nr-bounce {
   animation: nr-bounce 1.1s ease-in-out infinite;
 }
