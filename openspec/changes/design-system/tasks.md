@@ -6,7 +6,7 @@
 ## 2. Fonts
 
 - [x] 2.1 (agent) Look up the current versions of the Graduate and Oswald font packages, install them, load Graduate 400 and Oswald 700 with `font-display: swap`, and verify the build output contains the woff2 files
-- [ ] 2.2 (agent) Measure the advance width of every digit 0 to 9 in the loaded Oswald 700 in headless Chrome, and verify all ten are equal; if not, add fixed-width digit cells and re-verify
+- [x] 2.2 (agent) Measure the advance width of every digit 0 to 9 in the loaded Oswald 700 in headless Chrome, and verify all ten are equal; if not, add fixed-width digit cells and re-verify
 - [ ] 2.3 (agent) Record the total font file size in design.md, and verify it is noted whether it needs further subsetting
 
 ## 3. Components

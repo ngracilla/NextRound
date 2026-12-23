@@ -1,0 +1,12 @@
+/*
+  NextRound components. Plain CSS using the tokens in tokens.css. No raw colours here.
+  Class names start with nr-. Surfaces are chosen with data-surface on the page root.
+*/
+
+/* Oswald's digits are not all the same width, so each digit sits in a fixed-width cell.
+   Build the markup with digitsHtml() from digits.ts. */
+.nr-digit {
+  display: inline-block;
+  width: 0.56em;
+  text-align: center;
+}
