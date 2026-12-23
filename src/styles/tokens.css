@@ -1,0 +1,101 @@
+/*
+  Design tokens for NextRound ("Varsity 70s"). Plain CSS custom properties, no framework.
+  Components use these tokens only, never raw colours. Decisions: issue #3.
+*/
+:root {
+  /* palette */
+  --nr-orange: #c2410c;      /* work */
+  --nr-teal: #14525c;        /* rest */
+  --nr-cream: #fff3d6;       /* setup, lead-in, done; numerals */
+  --nr-mustard: #e3a21a;     /* banners, progress, middle stripe */
+  --nr-tangerine: #ee8a3c;   /* rest-screen stripe */
+  --nr-brown: #2e1b10;       /* outlines, hard shadows, dark text */
+  --nr-white: #ffffff;
+
+  /* roles */
+  --nr-work: var(--nr-orange);
+  --nr-rest: var(--nr-teal);
+  --nr-ink: var(--nr-brown);
+  --nr-shadow-tint: rgb(46 27 16 / 0.35);
+
+  /* type families */
+  --nr-font-display: Graduate, Rockwell, "Arial Black", serif;
+  --nr-font-numeral: Oswald, Impact, "Arial Narrow Bold", sans-serif;
+  --nr-font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* type scale (fluid, phone first) */
+  --nr-text-caption: 13px;
+  --nr-text-small: clamp(13px, 3.6vw, 16px);
+  --nr-text-body: clamp(17px, 4.6vw, 21px);
+  --nr-text-question: clamp(18px, 5vw, 22px);
+  --nr-text-banner: clamp(20px, 5.6vw, 30px);
+  --nr-text-up-next: clamp(26px, 7.4vw, 38px);
+  --nr-text-wordmark: clamp(40px, 12vw, 64px);
+  --nr-text-cheer: clamp(40px, 12.5vw, 96px);
+  --nr-numeral-count: min(46vw, 40dvh);          /* running countdown */
+  --nr-numeral-total: min(34vw, 22dvh, 200px);   /* total workout time */
+
+  /* numerals: slanted, outlined, with a hard offset shadow */
+  --nr-slant: -6deg;
+  --nr-outline: 5px;
+
+  /* spacing and shape */
+  --nr-space-1: 4px;
+  --nr-space-2: 8px;
+  --nr-space-3: 12px;
+  --nr-space-4: 16px;
+  --nr-space-5: 24px;
+  --nr-space-6: 36px;
+  --nr-radius-sm: 10px;
+  --nr-radius-md: 14px;
+  --nr-radius-lg: 20px;
+  --nr-border: 4px;
+  --nr-shadow-hard: 0 7px 0 var(--nr-ink);
+  --nr-stripe-height: 24px;       /* three bands of 8px, top and bottom of the page */
+
+  /* motion */
+  --nr-wipe-ms: 400ms;
+  --nr-veil-ms: 320ms;
+  --nr-ease-pop: cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+/*
+  Surfaces. Put data-surface on the page root. It sets the background, the text colour,
+  the numeral fill and the stripe colours. Mustard is always the middle stripe.
+*/
+:root,
+[data-surface="cream"] {
+  --nr-bg: var(--nr-cream);
+  --nr-fg: var(--nr-ink);
+  --nr-numeral-fill: var(--nr-orange);
+  --nr-stripe-1: var(--nr-orange);
+  --nr-stripe-2: var(--nr-mustard);
+  --nr-stripe-3: var(--nr-teal);
+  --nr-quiet-bg: rgb(46 27 16 / 0.08);
+  --nr-quiet-border: rgb(46 27 16 / 0.4);
+  --nr-quiet-fg: var(--nr-ink);
+}
+
+[data-surface="work"] {
+  --nr-bg: var(--nr-orange);
+  --nr-fg: var(--nr-white);
+  --nr-numeral-fill: var(--nr-cream);
+  --nr-stripe-1: var(--nr-cream);
+  --nr-stripe-2: var(--nr-mustard);
+  --nr-stripe-3: var(--nr-brown);
+  --nr-quiet-bg: rgb(255 243 214 / 0.2);
+  --nr-quiet-border: rgb(255 243 214 / 0.5);
+  --nr-quiet-fg: var(--nr-cream);
+}
+
+[data-surface="rest"] {
+  --nr-bg: var(--nr-teal);
+  --nr-fg: var(--nr-white);
+  --nr-numeral-fill: var(--nr-cream);
+  --nr-stripe-1: var(--nr-cream);
+  --nr-stripe-2: var(--nr-mustard);
+  --nr-stripe-3: var(--nr-tangerine);
+  --nr-quiet-bg: rgb(255 243 214 / 0.2);
+  --nr-quiet-border: rgb(255 243 214 / 0.5);
+  --nr-quiet-fg: var(--nr-cream);
+}

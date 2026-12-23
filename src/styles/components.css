@@ -1,0 +1,676 @@
+/*
+  NextRound components. Plain CSS using the tokens in tokens.css. No raw colours here.
+  Class names start with nr-. Surfaces are chosen with data-surface on the page root.
+*/
+
+/* Oswald's digits are not all the same width, so each digit sits in a fixed-width cell.
+   Build the markup with digitsHtml() from digits.ts. */
+.nr-digit {
+  display: inline-block;
+  width: 0.56em;
+  text-align: center;
+}
+
+/* ---------- page frame and stripe trim ---------- */
+
+.nr-page,
+.nr-page *,
+.nr-page *::before,
+.nr-page *::after {
+  box-sizing: border-box;
+}
+
+.nr-page :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+.nr-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: var(--nr-stripe-height) 0;
+  background: var(--nr-bg);
+  color: var(--nr-fg);
+  font-family: var(--nr-font-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* three 8px bands along the top and bottom edges; the colours come from data-surface */
+.nr-page::before,
+.nr-page::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  height: var(--nr-stripe-height);
+  pointer-events: none;
+  background: linear-gradient(
+    var(--nr-stripe-dir, 180deg),
+    var(--nr-stripe-1) 0 calc(var(--nr-stripe-height) / 3),
+    var(--nr-stripe-2) calc(var(--nr-stripe-height) / 3) calc(var(--nr-stripe-height) * 2 / 3),
+    var(--nr-stripe-3) calc(var(--nr-stripe-height) * 2 / 3) var(--nr-stripe-height)
+  );
+}
+
+.nr-page::before {
+  top: 0;
+}
+
+.nr-page::after {
+  bottom: 0;
+  --nr-stripe-dir: 0deg;
+}
+
+/* the same three bands as a plain block, for demos and the landing page */
+.nr-stripes {
+  height: var(--nr-stripe-height);
+  background: linear-gradient(
+    180deg,
+    var(--nr-stripe-1) 0 calc(var(--nr-stripe-height) / 3),
+    var(--nr-stripe-2) calc(var(--nr-stripe-height) / 3) calc(var(--nr-stripe-height) * 2 / 3),
+    var(--nr-stripe-3) calc(var(--nr-stripe-height) * 2 / 3) var(--nr-stripe-height)
+  );
+}
+
+.nr-screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nr-space-3);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--nr-space-4) var(--nr-space-4) max(var(--nr-space-4), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+  .nr-screen {
+    max-width: 880px;
+  }
+}
+
+/* ---------- banners ---------- */
+
+.nr-banner {
+  display: block;
+  padding: var(--nr-space-3) 34px;
+  background: var(--nr-mustard);
+  color: var(--nr-ink);
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-banner);
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  /* swallowtail ends, like a ribbon */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%, 20px 50%);
+}
+
+.nr-banner--work {
+  background: var(--nr-mustard);
+  color: var(--nr-ink);
+}
+
+.nr-banner--rest {
+  background: var(--nr-cream);
+  color: var(--nr-teal);
+}
+
+.nr-banner--lead {
+  background: var(--nr-ink);
+  color: var(--nr-cream);
+}
+
+/* ---------- buttons ---------- */
+
+.nr-btn {
+  width: 100%;
+  min-height: 76px;
+  border: var(--nr-border) solid var(--nr-ink);
+  border-radius: var(--nr-radius-lg);
+  background: var(--nr-orange);
+  box-shadow: var(--nr-shadow-hard);
+  color: var(--nr-cream);
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--nr-font-display);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nr-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--nr-ink);
+}
+
+.nr-btn:focus-visible {
+  outline: 3px solid var(--nr-mustard);
+  outline-offset: 3px;
+}
+
+/* Pause and Stop are options, not the main action: translucent, no hard shadow */
+.nr-btn--quiet {
+  width: auto;
+  min-height: 68px;
+  border: 3px solid var(--nr-quiet-border);
+  border-radius: var(--nr-radius-md);
+  background: var(--nr-quiet-bg);
+  box-shadow: none;
+  color: var(--nr-quiet-fg);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.nr-btn--quiet:active {
+  transform: none;
+  box-shadow: none;
+  background: var(--nr-quiet-border);
+}
+
+.nr-btn--ghost {
+  background: transparent;
+}
+
+.nr-controls {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  gap: var(--nr-space-3);
+  margin-top: auto;
+}
+
+.nr-controls .nr-btn--quiet {
+  flex: 1;
+}
+
+.nr-controls .nr-btn--wide {
+  flex: 2.2;
+}
+
+/* ---------- outlined, slanted numerals ---------- */
+
+.nr-numeral {
+  color: var(--nr-numeral-fill);
+  font-family: var(--nr-font-numeral);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--nr-outline) var(--nr-ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--nr-shadow-tint);
+  transform: skewX(var(--nr-slant));
+}
+
+/* the running countdown */
+.nr-numeral--count {
+  margin: clamp(10px, 3dvh, 32px) 0 clamp(26px, 6dvh, 60px);
+  font-size: var(--nr-numeral-count);
+  line-height: 0.86;
+}
+
+/* the total workout time, on setup and done */
+.nr-numeral--total {
+  font-size: var(--nr-numeral-total);
+}
+
+/* ---------- setup ---------- */
+
+.nr-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.nr-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--nr-mustard);
+  box-shadow: 0 0 0 4px var(--nr-ink);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.nr-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--nr-text-wordmark);
+  line-height: 0.88;
+  --nr-outline: 4px;
+}
+
+.nr-wordmark > span:first-child {
+  --nr-numeral-fill: var(--nr-orange);
+}
+
+.nr-wordmark > span:last-child {
+  --nr-numeral-fill: var(--nr-teal);
+}
+
+.nr-tagline {
+  margin-bottom: var(--nr-space-2);
+  font-family: var(--nr-font-display);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* the three setup questions are quiet rows, so only Start and the steppers look pressable */
+.nr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nr-space-3);
+  padding: var(--nr-space-3) 2px;
+  border-bottom: 2px solid rgb(46 27 16 / 0.16);
+}
+
+.nr-row__label {
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-question);
+  letter-spacing: 0.01em;
+}
+
+.nr-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--nr-space-3);
+}
+
+.nr-stepper__btn {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(46 27 16 / 0.55);
+  color: var(--nr-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nr-stepper__btn:focus-visible {
+  outline: 3px solid var(--nr-mustard);
+  outline-offset: 3px;
+}
+
+.nr-stepper__value {
+  min-width: 4ch;
+  color: var(--nr-orange);
+  font-family: var(--nr-font-numeral);
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* the total workout time is the hero of the setup and done screens */
+.nr-total {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.nr-total__label {
+  font-family: var(--nr-font-display);
+  font-size: clamp(15px, 4.2vw, 20px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- running screen ---------- */
+
+.nr-pos {
+  font-family: var(--nr-font-display);
+  font-size: clamp(18px, 5vw, 28px);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.nr-up-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: clamp(8px, 2dvh, 20px);
+  text-align: center;
+}
+
+.nr-up-next__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nr-space-3);
+  width: 100%;
+  font-family: var(--nr-font-display);
+  font-size: var(--nr-text-small);
+  letter-spacing: 0.16em;
+  opacity: 0.9;
+  text-transform: uppercase;
+}
+
+.nr-up-next__label::before,
+.nr-up-next__label::after {
+  content: '';
+  flex: 1;
+  max-width: 70px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentcolor;
+  opacity: 0.55;
+}
+
+.nr-up-next__name {
+  font-family: var(--nr-font-numeral);
+  font-size: var(--nr-text-up-next);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* the cream lead-in screen shows the next phase in orange */
+[data-surface="cream"] .nr-up-next__name {
+  color: var(--nr-orange);
+}
+
+.nr-progress {
+  height: 18px;
+  margin-bottom: clamp(14px, 3dvh, 30px);
+  overflow: hidden;
+  border: 3px solid var(--nr-ink);
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 3px, rgb(0 0 0 / 0.16) 3px 10%);
+}
+
+.nr-progress > i {
+  display: block;
+  width: calc(var(--nr-progress, 0) * 100%);
+  height: 100%;
+  background: var(--nr-mustard);
+  transition: width 0.9s linear;
+}
+
+/* ---------- notices ---------- */
+
+/* a warning, such as "could not keep the screen on" */
+.nr-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--nr-space-3);
+  padding: var(--nr-space-3) var(--nr-space-4);
+  border: 3px solid var(--nr-ink);
+  border-radius: var(--nr-radius-md);
+  background: var(--nr-mustard);
+  color: var(--nr-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nr-notice__action {
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(46 27 16 / 0.14);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* the install hint is a quiet line at the very bottom, not a box */
+.nr-install {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nr-space-3);
+  padding: 2px var(--nr-space-1) 0;
+  font-size: var(--nr-text-caption);
+  opacity: 0.8;
+}
+
+.nr-install__action {
+  padding: 6px var(--nr-space-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- pause veil: fades over the running screen ---------- */
+
+.nr-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgb(46 27 16 / 0.62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--nr-veil-ms) ease;
+}
+
+.nr-page[data-paused="true"] .nr-veil {
+  opacity: 1;
+}
+
+.nr-veil__banner {
+  padding: 16px 64px;
+  font-size: clamp(30px, 9vw, 54px);
+  letter-spacing: 0.2em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 50%, 100% 100%, 0 100%, 24px 50%);
+  transform: scale(0.92);
+  transition: transform var(--nr-veil-ms) cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.nr-page[data-paused="true"] .nr-veil__banner {
+  transform: scale(1);
+  animation: nr-breathe 1.8s ease-in-out 0.4s infinite;
+}
+
+.nr-veil__hint {
+  color: var(--nr-cream);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+/* ---------- screen wipe: stripes sweep in and leave the next colour behind ---------- */
+
+.nr-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--nr-wipe-color);
+  pointer-events: none;
+  transform: translateX(calc(-100% - 64px));
+  animation: nr-wipe-in var(--nr-wipe-ms) cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.nr-wipe--out {
+  opacity: 0;
+  transform: translateX(0);
+  animation: none;
+  transition: opacity 140ms linear;
+}
+
+.nr-wipe__stripes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 60px;
+  background: linear-gradient(
+    90deg,
+    var(--nr-wipe-3) 0 20px,
+    var(--nr-wipe-2) 20px 40px,
+    var(--nr-wipe-1) 40px 60px
+  );
+}
+
+/* ---------- done screen ---------- */
+
+.nr-done {
+  position: relative;
+  z-index: 1;
+}
+
+.nr-done__mid {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3.5dvh, 36px);
+  text-align: center;
+}
+
+.nr-done .nr-total {
+  flex: none;
+}
+
+.nr-mark--lg {
+  width: 96px;
+  height: 96px;
+  box-shadow: 0 0 0 5px var(--nr-ink);
+  font-size: 56px;
+}
+
+.nr-cheer {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--nr-text-cheer);
+  line-height: 0.92;
+  --nr-outline: 6px;
+}
+
+.nr-cheer > span:first-child {
+  --nr-numeral-fill: var(--nr-orange);
+}
+
+.nr-cheer > span:last-child {
+  --nr-numeral-fill: var(--nr-teal);
+}
+
+.nr-confetti-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* size, colour, left, duration and delay are set inline on each piece */
+.nr-confetti {
+  position: absolute;
+  top: -24px;
+  opacity: 0.95;
+  animation: nr-fall linear infinite;
+}
+
+/* ---------- motion ---------- */
+
+.nr-enter {
+  animation: nr-drop-in 350ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.nr-pop {
+  animation: nr-pop 700ms var(--nr-ease-pop) both;
+}
+
+.nr-pop--late {
+  animation-delay: 180ms;
+}
+
+.nr-pop--skew {
+  animation-name: nr-pop-skew;
+  animation-delay: 450ms;
+}
+
+.nr-bounce {
+  animation: nr-bounce 1.1s ease-in-out infinite;
+}
+
+.nr-tick {
+  animation: nr-tick 350ms var(--nr-ease-pop);
+}
+
+@keyframes nr-drop-in {
+  from { transform: translateY(-24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes nr-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes nr-pop-skew {
+  from { transform: skewX(var(--nr-slant)) scale(0.5); opacity: 0; }
+  to { transform: skewX(var(--nr-slant)) scale(1); opacity: 1; }
+}
+
+@keyframes nr-tick {
+  from { transform: skewX(var(--nr-slant)) scale(1.18); }
+  to { transform: skewX(var(--nr-slant)) scale(1); }
+}
+
+@keyframes nr-bounce {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes nr-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+@keyframes nr-fall {
+  from { transform: translateY(-5vh) rotate(0deg); }
+  to { transform: translateY(112dvh) rotate(620deg); }
+}
+
+@keyframes nr-wipe-in {
+  to { transform: translateX(0); }
+}
+
+/* every animation and transition is off when the system asks for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nr-page *,
+  .nr-page *::before,
+  .nr-page *::after,
+  .nr-wipe,
+  .nr-wipe * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nr-confetti-field {
+    display: none;
+  }
+}

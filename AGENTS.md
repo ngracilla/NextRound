@@ -36,6 +36,7 @@ Serve the production build locally, at http://localhost:4173/NextRound/:
 - TypeScript strict mode. Keep the timing engine free of imports from outside `src/engine/`: `tsconfig.engine.json` rejects them, and `npm run build` checks it.
 - The site is served from `https://ngracilla.github.io/NextRound/`, so Vite's base is `/NextRound/`. Use relative or base-aware paths for assets.
 - Browser storage is shared with the account's other GitHub Pages sites: prefix every local storage key with `nextround:`.
+- Styling: use the tokens in `src/styles/tokens.css` (`--nr-*`) and never write raw colours or font names in components. Shared styles live in `src/styles/`, class names start with `nr-`, and the surface (cream, work or rest) is chosen with `data-surface` on the page root. The style guide (`style-guide.html`, live at `https://ngracilla.github.io/NextRound/style-guide.html`) is the reference: add a new component there when you add it to `components.css`.
 - Look up current dependency versions before adding or upgrading one, and pin them.
 
 ## Workflow
