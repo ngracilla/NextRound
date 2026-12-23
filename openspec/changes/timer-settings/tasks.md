@@ -1,6 +1,6 @@
 ## 1. Rules and storage
 
-- [ ] 1.1 (agent) Add `src/engine/settings.ts` with the `Settings` type, the ranges, `step`, `isValid`, `totalSeconds` and `formatLength`, with tests for each scenario in `specs/timer-builder/spec.md` (7:45, 0:45, zero rest, steps of 1 and 5, the edges, `1:35`, the longest total), and verify `npm test` passes and `npm run build` still accepts the engine boundary
+- [x] 1.1 (agent) Add `src/engine/settings.ts` with the `Settings` type, the ranges, `step`, `isValid`, `totalSeconds` and `formatLength`, with tests for each scenario in `specs/timer-builder/spec.md` (7:45, 0:45, zero rest, steps of 1 and 5, the edges, `1:35`, the longest total), and verify `npm test` passes and `npm run build` still accepts the engine boundary
 - [ ] 1.2 (agent) Add `src/storage/settings-store.ts` (`nextround:settings`, defensive load, blocked storage) with tests using a fake `Storage` for each scenario in `specs/timer-defaults/spec.md`, and verify `npm test` passes
 
 ## 2. Setup screen
