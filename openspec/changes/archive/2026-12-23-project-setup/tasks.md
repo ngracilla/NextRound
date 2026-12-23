@@ -22,5 +22,5 @@
 
 ## 5. Finish
 
-- [ ] 5.1 (you) Preview the production build locally on a desktop browser and on a phone on the same network, and verify the page loads
-- [ ] 5.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
+- [x] 5.1 (you) Preview the production build locally on a desktop browser and on a phone on the same network, and verify the page loads
+- [x] 5.2 (agent) Run `openspec archive` for this change after the (you) checks pass and before merging, and verify the change moves to the archive
