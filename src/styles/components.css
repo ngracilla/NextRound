@@ -354,6 +354,10 @@
 
 /* ---------- running screen ---------- */
 
+.nr-run > .nr-banner {
+  align-self: center;
+}
+
 .nr-pos {
   font-family: var(--nr-font-display);
   font-size: clamp(18px, 5vw, 28px);

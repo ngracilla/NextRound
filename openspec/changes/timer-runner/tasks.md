@@ -5,10 +5,10 @@
 
 ## 2. Screens
 
-- [ ] 2.1 (agent) Build `src/run/` with the timer loop and the lead-in, work and rest screens, Pause or Resume and Stop, and the pause veil, and verify with a replaced `Date.now` in headless Chrome at 360px wide that each phase shows the right banner, surface, label, countdown and next-up
-- [ ] 2.2 (agent) Add the done screen with the total workout time (no lead-in) and the button back to the start screen, and verify in headless Chrome that it shows 7:45 for 8 intervals of 45 seconds with 15 seconds rest and stays until the button is pressed
-- [ ] 2.3 (agent) Play the stripe wipe on each phase change in the next screen's colours, with no wipe on Start, Stop or the done button and none under reduced motion, and verify in headless Chrome that the overlay appears on a phase change, that the new screen shows the correct time after it, and that reduced motion changes the screen at once
-- [ ] 2.4 (agent) Switch `src/app.tsx` between the setup and running screens, and verify in headless Chrome a full workout from Start to done, pause and resume, stop from the lead-in, work and rest, a zero-rest workout, and a jump of the clock for the hidden-tab cases
+- [x] 2.1 (agent) Build `src/run/` with the timer loop and the lead-in, work and rest screens, Pause or Resume and Stop, and the pause veil, and verify with a replaced `Date.now` in headless Chrome at 360px wide that each phase shows the right banner, surface, label, countdown and next-up
+- [x] 2.2 (agent) Add the done screen with the total workout time (no lead-in) and the button back to the start screen, and verify in headless Chrome that it shows 7:45 for 8 intervals of 45 seconds with 15 seconds rest and stays until the button is pressed
+- [x] 2.3 (agent) Play the stripe wipe on each phase change in the next screen's colours, with no wipe on Start, Stop or the done button and none under reduced motion, and verify in headless Chrome that the overlay appears on a phase change, that the new screen shows the correct time after it, and that reduced motion changes the screen at once
+- [x] 2.4 (agent) Switch `src/app.tsx` between the setup and running screens, and verify in headless Chrome a full workout from Start to done, pause and resume, stop from the lead-in, work and rest, a zero-rest workout, and a jump of the clock for the hidden-tab cases
 
 ## 3. Docs
 
