@@ -1,4 +1,4 @@
-import { formatLength, type Moment, type NextUp, type Phase } from '../engine/index.ts'
+import { formatLength, isFinalCountdown, type Moment, type NextUp, type Phase } from '../engine/index.ts'
 import { clockWidthEm, digitsHtml } from '../styles/digits.ts'
 
 type Running = Extract<Moment, { done: false }>
@@ -32,14 +32,21 @@ export function RunScreen({ moment, paused, onTogglePause, onStop }: Props) {
   const banner = BANNER[phase.kind]
   // the lead-in counts single seconds (5, 4, 3, 2, 1); work and rest read as m:ss
   const shown = phase.kind === 'lead' ? String(remainingSec) : formatLength(remainingSec)
+  const ticking = isFinalCountdown(moment)
 
   return (
     // the main element stays put between phases, so a focused Stop or Pause keeps its focus
     <main class="nr-screen nr-run">
-      <span class={`nr-banner nr-banner--${banner.modifier}`}>{banner.label}</span>
+      {/* keyed by phase: the banner drops in when a phase's screen appears, and not again until the next phase */}
+      <span class={`nr-banner nr-banner--${banner.modifier} nr-enter`} key={moment.index}>
+        {banner.label}
+      </span>
       <div class="nr-pos">{position(phase, of)}</div>
       <div
-        class="nr-numeral nr-numeral--count"
+        // while ticking, each new second is a new element, which plays the tick once. While paused the
+        // seconds do not change, so nothing replays.
+        class={`nr-numeral nr-numeral--count${ticking ? ' nr-tick' : ''}`}
+        key={ticking ? `${moment.index}:${remainingSec}` : moment.index}
         role="timer"
         aria-live="off"
         aria-label={`${shown} ${phase.kind === 'lead' ? 'seconds' : 'remaining'}`}
