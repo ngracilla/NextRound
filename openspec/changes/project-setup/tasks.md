@@ -1,7 +1,7 @@
 ## 1. Scaffold
 
 - [x] 1.1 (agent) Look up current versions of Vite, Preact, TypeScript, Vitest and vite-plugin-pwa, then scaffold the app with TypeScript strict mode and verify `npm run build` succeeds
-- [ ] 1.2 (agent) Set Vite's base to `/NextRound/` and verify a local preview of the build loads at that path with no missing assets
+- [x] 1.2 (agent) Set Vite's base to `/NextRound/` and verify a local preview of the build loads at that path with no missing assets
 - [ ] 1.3 (agent) Add a minimal vite-plugin-pwa configuration and verify the build produces a manifest and a service worker file
 - [ ] 1.4 (agent) Add an empty timing engine folder with no UI imports, and verify a lint or type check rejects an import from the UI folder
 
