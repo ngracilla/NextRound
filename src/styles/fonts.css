@@ -1,0 +1,16 @@
+/* Self-hosted fonts: Latin only, woff2 only, so they work offline and stay small. */
+@font-face {
+  font-family: Graduate;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/graduate/files/graduate-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Oswald;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2') format('woff2');
+}
