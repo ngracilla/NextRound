@@ -12,8 +12,8 @@
 ## 3. Deploy
 
 - [ ] 3.1 (agent) Add a GitHub Actions workflow that builds and tests on pull requests, and verify it passes on this change's pull request
-- [ ] 3.2 (agent) Add a Pages deploy job that publishes `main`, and verify the workflow file is valid and the repository's Pages source is set to GitHub Actions
-- [ ] 3.3 (you) Turn on GitHub Pages for the repository with GitHub Actions as the source, and verify in repository settings that it is enabled
+- [ ] 3.2 (agent) Add a Pages deploy job that publishes `main`, and verify the workflow file is valid by checking that GitHub parses it and runs the build job on this change's pull request
+- [ ] 3.3 (you) Turn on GitHub Pages for the repository with GitHub Actions as the source, and verify in repository settings that the source is GitHub Actions
 
 ## 4. Documentation
 
