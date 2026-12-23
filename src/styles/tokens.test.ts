@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { contrast, declarations, resolve } from './contrast.ts'
-import css from './tokens.css?raw'
+
+const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
 
 // the palette lives in the first :root block; each surface lives in its own block
 const palette = declarations(css.split('/*\n  Surfaces')[0])
