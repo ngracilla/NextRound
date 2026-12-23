@@ -31,7 +31,7 @@
   --nr-text-banner: clamp(20px, 5.6vw, 30px);
   --nr-text-up-next: clamp(26px, 7.4vw, 38px);
   --nr-text-wordmark: clamp(40px, 12vw, 64px);
-  --nr-text-cheer: clamp(46px, 15vw, 96px);
+  --nr-text-cheer: clamp(40px, 12.5vw, 96px);
   --nr-numeral-count: min(46vw, 40dvh);          /* running countdown */
   --nr-numeral-total: min(34vw, 22dvh, 200px);   /* total workout time */
 
