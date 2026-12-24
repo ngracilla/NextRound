@@ -20,7 +20,7 @@ An easy workout timer designed for your phone. Set how many intervals, how long 
 
 ## Status
 
-Early development. The timer works, with these gaps:
+Version 1 launched; still in development. The timer works on iPhone and Android, with these gaps:
 
 | Not yet | What it means for now | Issue |
 | --- | --- | --- |
