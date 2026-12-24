@@ -491,19 +491,31 @@
   gap: var(--nr-space-3);
 }
 
-/* the badge and wordmark are larger here than on the setup screen */
+/* the badge and the name share one line and scale smoothly with the window, so the pictures below never jump */
+.nr-screen.nr-landing {
+  max-width: 880px;
+}
+
 .nr-landing .nr-mark {
-  width: clamp(88px, 24vw, 120px);
-  height: clamp(88px, 24vw, 120px);
-  font-size: clamp(52px, 14vw, 70px);
+  width: clamp(56px, min(15vw, 11dvh), 96px);
+  height: clamp(56px, min(15vw, 11dvh), 96px);
+  font-size: clamp(32px, min(8.5vw, 6.5dvh), 56px);
 }
 
 .nr-landing .nr-wordmark {
-  font-size: clamp(56px, 17vw, 96px);
+  flex-direction: row;
+  gap: 0.18em;
+  font-size: clamp(36px, min(11vw, 9dvh), 80px);
 }
 
 .nr-landing .nr-tagline {
-  font-size: clamp(15px, 4vw, 20px);
+  max-width: 30em;
+  font-size: clamp(16px, 4.4vw, 21px);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-wrap: balance;
+  opacity: 1;
 }
 
 .nr-landing__actions {
@@ -537,25 +549,10 @@
   box-shadow: var(--nr-shadow-hard);
 }
 
-/* on a phone or in a short window the badge and the name share one line, to give the pictures room */
-@media (max-width: 599px), (max-height: 899px) {
-  .nr-landing .nr-mark {
-    width: 56px;
-    height: 56px;
-    font-size: 32px;
-  }
-
-  .nr-landing .nr-wordmark {
-    flex-direction: row;
-    gap: 0.18em;
-    font-size: clamp(36px, 11vw, 52px);
-  }
-}
-
-/* captioned pictures of the app: a swipe row, and all four side by side on a wide screen */
+/* captioned pictures of the app: a swipe row, centred when all of them fit */
 .nr-shots {
   /* the height follows the screen, so that the Install button stays on the first screen */
-  --nr-shot-height: clamp(220px, calc(100dvh - 430px), 440px);
+  --nr-shot-height: clamp(220px, calc(100dvh - 410px), 388px);
   display: flex;
   align-self: stretch;
   gap: var(--nr-space-3);
@@ -564,12 +561,13 @@
   padding: var(--nr-space-1) var(--nr-space-4) var(--nr-space-2);
   overflow-x: auto;
   list-style: none;
+  justify-content: safe center;
   scroll-padding-inline: var(--nr-space-4);
   scroll-snap-type: x mandatory;
 }
 
 .nr-shots__item {
-  flex: 0 0 clamp(150px, 56vw, 230px);
+  flex: 0 0 clamp(150px, 56vw, 200px);
   scroll-snap-align: start;
 }
 
@@ -588,8 +586,7 @@
   height: var(--nr-shot-height);
   object-fit: contain;
   aspect-ratio: 39 / 76;
-  border: 3px solid var(--nr-ink);
-  border-radius: var(--nr-radius-md);
+  border: 1px solid var(--nr-shadow-tint);
 }
 
 .nr-shots figcaption {
@@ -598,12 +595,47 @@
   text-align: center;
 }
 
-@media (min-width: 900px) {
-  .nr-shots {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 0;
-    padding-inline: 0;
+/* who made it, with links: stacked on a narrow screen, spread out on a wide one */
+.nr-footer {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--nr-space-2);
+  width: 100%;
+  padding-top: var(--nr-space-3);
+  border-top: 1px solid var(--nr-shadow-tint);
+  font-size: var(--nr-text-small);
+  text-align: center;
+}
+
+.nr-footer a {
+  color: inherit;
+}
+
+.nr-footer__social {
+  display: flex;
+  gap: var(--nr-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nr-footer__social a {
+  display: block;
+  padding: var(--nr-space-2);
+}
+
+.nr-footer__social svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentcolor;
+}
+
+@media (min-width: 600px) {
+  .nr-footer {
+    flex-direction: row;
+    justify-content: space-between;
   }
 }
 

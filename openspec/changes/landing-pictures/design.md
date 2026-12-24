@@ -17,7 +17,7 @@ The landing page is static HTML (`index.html`) with the shared stylesheet and a 
 
 **Swipe row with CSS scroll snapping.** A list in a sideways scroll container with `scroll-snap`, focusable so the arrow keys work. The scrollbar is left visible for mouse users. Alternatives: a scripted carousel (more code, no gain) and a section below the fold (not chosen in planning).
 
-**Sizes.** The picture height follows the screen height, so the Install button stays on the first screen. Each slide is wider than its picture if need be, so captions wrap to two or three lines, and narrower than the screen, so the next one peeks in. From laptop width the four share the row.
+**Sizes.** The picture height follows the screen height, so the Install button stays on the first screen. Each slide is wider than its picture if need be, so captions wrap to two or three lines, and narrower than the screen, so the next one peeks in. When all four fit, the row is centred. The sizes scale smoothly and there is no breakpoint, so the pictures do not jump as the window is resized. Each picture has a 1-pixel hairline around it.
 
 **Pictures from the built app.** `scripts/make-screenshots.mjs` takes the address of a running preview, sets a sample workout (8 intervals of 45 seconds, 15 seconds rest) in local storage, presses Start, and moves `Date.now()` forward to reach work, rest and done. Reduced motion is emulated so no wipe or confetti is caught half way. Alternatives: screenshots by hand (drift, uneven) and live HTML mock-ups (not taken from the real app, as the issue asks).
 

@@ -1,4 +1,24 @@
+## MODIFIED Requirements
+
+### Requirement: Landing page
+The system SHALL serve a static landing page at the site root, showing the NextRound name, the sentence "Set your intervals once, then just train while NextRound keeps the time.", one Install button, and a link that opens the app in the browser.
+
+#### Scenario: Visiting the site
+- **WHEN** a visitor opens the site root
+- **THEN** the landing page shows with the sentence under the name, the Install button and the "Open in your browser" link, and no workout screen
+
+#### Scenario: Open in your browser
+- **WHEN** the visitor follows the "Open in your browser" link
+- **THEN** the app opens at its own page, showing the setup screen with any saved settings
+
 ## ADDED Requirements
+
+### Requirement: Footer
+The landing page SHALL end with a footer reading "A product made with love from Nick Gracilla" (love shown as a heart), with the name linking to https://www.nickgracilla.com, and icon links to Twitter and LinkedIn, each with a text name.
+
+#### Scenario: Following the name
+- **WHEN** the visitor follows the name in the footer
+- **THEN** https://www.nickgracilla.com opens
 
 ### Requirement: Pictures of the app
 The landing page SHALL show four pictures taken from the app, in this order and with these captions:
