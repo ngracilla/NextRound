@@ -537,6 +537,76 @@
   box-shadow: var(--nr-shadow-hard);
 }
 
+/* on a phone or in a short window the badge and the name share one line, to give the pictures room */
+@media (max-width: 599px), (max-height: 899px) {
+  .nr-landing .nr-mark {
+    width: 56px;
+    height: 56px;
+    font-size: 32px;
+  }
+
+  .nr-landing .nr-wordmark {
+    flex-direction: row;
+    gap: 0.18em;
+    font-size: clamp(36px, 11vw, 52px);
+  }
+}
+
+/* captioned pictures of the app: a swipe row, and all four side by side on a wide screen */
+.nr-shots {
+  /* the height follows the screen, so that the Install button stays on the first screen */
+  --nr-shot-height: clamp(220px, calc(100dvh - 430px), 440px);
+  display: flex;
+  align-self: stretch;
+  gap: var(--nr-space-3);
+  min-width: 0;
+  margin: 0 calc(-1 * var(--nr-space-4));
+  padding: var(--nr-space-1) var(--nr-space-4) var(--nr-space-2);
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--nr-space-4);
+  scroll-snap-type: x mandatory;
+}
+
+.nr-shots__item {
+  flex: 0 0 clamp(150px, 56vw, 230px);
+  scroll-snap-align: start;
+}
+
+.nr-shots figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nr-space-2);
+  margin: 0;
+}
+
+.nr-shots img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--nr-shot-height);
+  object-fit: contain;
+  aspect-ratio: 39 / 76;
+  border: 3px solid var(--nr-ink);
+  border-radius: var(--nr-radius-md);
+}
+
+.nr-shots figcaption {
+  font-size: var(--nr-text-small);
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .nr-shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding-inline: 0;
+  }
+}
+
 /* numbered steps, such as how to add the app to the iOS home screen */
 .nr-steps {
   margin: 0;

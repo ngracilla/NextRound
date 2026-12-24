@@ -4,7 +4,7 @@
 
 ## 2. Landing page
 
-- [ ] 2.1 (agent) Add the swipe row to `components.css` and the style guide, and the four captioned pictures to `index.html`, with the one-line brand on phones, and verify in headless Chrome at 360×640, 390×844, 768×1024 and 1280×800 each scenario in `specs/app-install/spec.md`
+- [x] 2.1 (agent) Add the swipe row to `components.css` and the style guide, and the four captioned pictures to `index.html`, with the one-line brand on phones, and verify in headless Chrome at 360×640, 390×844, 768×1024 and 1280×800 each scenario in `specs/app-install/spec.md`
 - [ ] 2.2 (agent) Verify that the Install button states still work, including the opened iOS steps, and that `npm test` and `npm run build` pass
 
 ## 3. Docs and notes
