@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Landing page
-The system SHALL serve a static landing page at the site root, showing the NextRound name, the sentence "Set your intervals once, then just train while NextRound keeps the time.", one Install button, and a link that opens the app in the browser.
+The system SHALL serve a static landing page at the site root, showing the NextRound name, the sentence "An easy workout timer designed for your phone.", one Install button, and a link that opens the app in the browser.
 
 #### Scenario: Visiting the site
 - **WHEN** a visitor opens the site root

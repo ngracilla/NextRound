@@ -7,7 +7,7 @@ A first-time visitor to https://ngracilla.github.io/NextRound/ sees a name, a ta
 - The landing page shows four pictures of the real app, each with a one-line caption, in a row between the name and the Install button: setup, work, rest and done.
 - On a narrow screen the row is swiped, with the next picture peeking in. On a wide screen all four show side by side.
 - The badge and the name sit on one line at every size, to give the pictures room. The Install button stays visible without scrolling.
-- One sentence under the name says what the app is for, in place of the tagline: "Set your intervals once, then just train while NextRound keeps the time."
+- One sentence under the name says what the app is for, in place of the tagline: "An easy workout timer designed for your phone."
 - A footer on the landing page says who made the app, with links to https://www.nickgracilla.com, Twitter and LinkedIn.
 - A script in the repository takes the pictures from the built app, so they can be redone when a screen changes.
 - The page does not mention offline use, sound or the screen staying on, which are not all there yet. The offline mention is noted on #9.
