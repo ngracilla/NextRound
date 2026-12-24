@@ -9,7 +9,7 @@
 
 ## 3. Docs and notes
 
-- [ ] 3.1 (agent) Update `README.md` and `AGENTS.md` with the pictures and the command that remakes them, and verify the command runs as written
+- [x] 3.1 (agent) Update `README.md` and `AGENTS.md` with the pictures and the command that remakes them, and verify the command runs as written
 - [ ] 3.2 (agent) Comment on #9 that the landing page's offline mention belongs there, and that the two font files are missing from the offline cache list, and verify the comment shows on the issue
 
 ## 4. QA
