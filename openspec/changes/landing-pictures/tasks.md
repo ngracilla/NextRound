@@ -1,6 +1,6 @@
 ## 1. Pictures
 
-- [ ] 1.1 (agent) Add `scripts/make-screenshots.mjs`, generate the setup, work, rest and done images from a local preview, and verify by viewing each one that it shows the right screen
+- [x] 1.1 (agent) Add `scripts/make-screenshots.mjs`, generate the setup, work, rest and done images from a local preview, and verify by viewing each one that it shows the right screen
 
 ## 2. Landing page
 
