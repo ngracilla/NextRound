@@ -14,8 +14,8 @@
 
 ## 4. QA
 
-- [ ] 4.1 (you) On a laptop, run `npm run build` and `npm run preview`, open http://localhost:4173/NextRound/ in responsive mode at phone size and at full width, and check the pictures, captions, swiping and the Install button
+- [x] 4.1 (you) On a laptop, run `npm run build` and `npm run preview`, open http://localhost:4173/NextRound/ in responsive mode at phone size and at full width, and check the pictures, captions, swiping and the Install button
 
 ## 5. Archive
 
-- [ ] 5.1 (agent) Run `openspec archive` for this change after 4.1 passes, and verify the change moves to the archive
+- [x] 5.1 (agent) Run `openspec archive` for this change after 4.1 passes, and verify the change moves to the archive
