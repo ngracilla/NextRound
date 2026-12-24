@@ -29,6 +29,7 @@ Serve the production build locally. The landing page is at http://localhost:4173
 - `index.html`: the static landing page at the site root (no Preact, logic in `src/landing.ts`). `app.html`: the app's page. `style-guide.html`: the style guide. All three share the CSS in `src/styles/`.
 - `src/`: app code (Preact and TypeScript)
 - `public/`: the app icons, made by `node scripts/make-icons.mjs` (Chrome required)
+- `src/landing-shots/`: the landing page's pictures of the app, made by `node scripts/make-screenshots.mjs` while `npm run preview` is running (Chrome required). Retake them when a screen changes.
 - `src/engine/`: the timing engine, plain TypeScript with no UI or browser imports. Tests sit next to the code as `*.test.ts`.
 - `.github/workflows/ci-deploy.yml`: builds and tests every pull request, and deploys `main` to GitHub Pages
 - `openspec/`: specs and changes; `docs/`: handover and notes
