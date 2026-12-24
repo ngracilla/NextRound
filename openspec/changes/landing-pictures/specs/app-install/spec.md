@@ -14,7 +14,7 @@ The system SHALL serve a static landing page at the site root, showing the NextR
 ## ADDED Requirements
 
 ### Requirement: Footer
-The landing page SHALL end with a footer reading "A product made with love from Nick Gracilla" (love shown as a heart), with the name linking to https://www.nickgracilla.com, and icon links to Twitter and LinkedIn, each with a text name.
+The landing page SHALL end with a footer reading "A product made with love from Nick Gracilla" (love shown as a heart), with the name linking to https://www.nickgracilla.com, and an icon link to Twitter with a text name.
 
 #### Scenario: Following the name
 - **WHEN** the visitor follows the name in the footer
